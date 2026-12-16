@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김독서 연재 데스크</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #FAF9F5;
+    --paper: #FFFFFF;
+    --ink: #111111;
+    --ink-soft: #4A4A48;
+    --ink-muted: #8A8984;
+    --line: #E6E3DC;
+    --line-strong: #111111;
+    --ribbon: #C63B2B;
+    --ribbon-soft: #FDF2F0;
+    --tag-bg: #F1EFEA;
+    --done-bg: #EEF6F0;
+    --done-ink: #1E6B3A;
+    --pick-bg: #111111;
+    --pick-ink: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111110;
+      --paper: #1A1A18;
+      --ink: #F4F3EE;
+      --ink-soft: #C7C5BE;
+      --ink-muted: #86847D;
+      --line: #2C2C28;
+      --line-strong: #F4F3EE;
+      --ribbon: #E35D4D;
+      --ribbon-soft: #2A1917;
+      --tag-bg: #242421;
+      --done-bg: #17271D;
+      --done-ink: #72C98E;
+      --pick-bg: #F4F3EE;
+      --pick-ink: #111111;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Masthead */
+  .masthead {
+    border-top: 3px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0 14px;
+    margin-bottom: 16px;
+  }
+  .mast-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .mast-kicker {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ribbon);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .mast-handle {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  h1 {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 6px 0 4px;
+  }
+  .mast-sub {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* Stats strip */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .stat {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--pick-bg);
+    color: var(--pick-ink);
+    border-color: var(--pick-bg);
+  }
+  .add-toggle {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Add Book Drawer */
+  .add-box {
+    display: none;
+    background: var(--paper);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .add-box.open { display: block; }
+  .add-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 560px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+  }
+  textarea { min-height: 64px; resize: vertical; margin-bottom: 8px; }
+  .btn-save {
+    background: var(--pick-bg);
+    color: var(--pick-ink);
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Book Card */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+  .card.priority {
+    border-color: var(--ribbon);
+    box-shadow: 0 0 0 1px var(--ribbon);
+  }
+  .card.done {
+    opacity: 0.78;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ep-badge {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ribbon);
+    background: var(--ribbon-soft);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .src-tag {
+    font-size: 11px;
+    color: var(--ink-muted);
+    background: var(--tag-bg);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .book-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .book-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .book-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .hook-box {
+    border-left: 3px solid var(--ribbon);
+    padding: 6px 10px;
+    background: var(--bg);
+    font-family: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .summary {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .status-group {
+    display: flex;
+    gap: 4px;
+  }
+  .st-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .st-btn.active-priority {
+    background: var(--ribbon-soft);
+    color: var(--ribbon);
+    border-color: var(--ribbon);
+  }
+  .st-btn.active-done {
+    background: var(--done-bg);
+    color: var(--done-ink);
+    border-color: var(--done-ink);
+  }
+  .st-btn.active-queue {
+    background: var(--tag-bg);
+    color: var(--ink);
+    border-color: var(--ink-muted);
+  }
+  .send-link {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--pick-bg);
+    color: var(--pick-ink);
+    border: 1px solid var(--pick-bg);
+    padding: 6px 11px;
+    border-radius: 5px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .send-link:active { transform: translateY(1px); }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 50;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Footer action */
+  .footer-bar {
+    margin-top: 18px;
+    padding: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-note {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .footer-btn {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    background: var(--ribbon);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="mast-kicker">KIM DOKSEO · DAILY SHORTS DESK</span>
+      <span class="mast-handle">@김독서7</span>
+    </div>
+    <h1>김독서 매일 연재 보드</h1>
+    <p class="mast-sub">내가 읽은 책과 관심 책의 핵심 요약·한 줄 메시지를 모아 매일 1편씩 쇼츠로 내보내는 서재입니다.</p>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-num" id="cnt-total">0</div>
+      <div class="stat-label">전체 큐레이션</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="cnt-queue">0</div>
+      <div class="stat-label">연재 대기</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="cnt-done">0</div>
+      <div class="stat-label">송출 완료</div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-filter="all">전체</button>
+      <button class="tab" data-filter="owned">내 서재 (교보)</button>
+      <button class="tab" data-filter="rec">관심 추천</button>
+      <button class="tab" data-filter="priority">오늘 우선</button>
+      <button class="tab" data-filter="done">송출 완료</button>
+    </div>
+    <button class="add-toggle" id="toggle-add">+ 책 직접 추가</button>
+  </div>
+
+  <section class="add-box" id="add-box">
+    <h2 class="add-title">새 책 연재 목록에 넣기</h2>
+    <div class="field-row">
+      <input id="in-title" type="text" placeholder="책 제목 (예: 부의 추월차선)">
+      <input id="in-author" type="text" placeholder="저자 / 분야 (예: 엠제이 드마코 · 사업)">
+    </div>
+    <input id="in-hook" type="text" placeholder="쇼츠 첫 화면 한 줄 메시지 (예: 시간과 돈을 분리하지 못하면 평생 일한다)" style="margin-bottom:8px;">
+    <textarea id="in-summary" placeholder="3줄 요약 또는 꼭 넣고 싶은 핵심 포인트 (비워두면 럭키가 정리해 채워요)"></textarea>
+    <button class="btn-save" id="btn-add-save">목록에 추가하기</button>
+  </section>
+
+  <main class="grid" id="book-grid"></main>
+
+  <footer class="footer-bar">
+    <div class="footer-note">상태를 바꾼 뒤 아래 버튼을 누르면 ‘오늘 우선’ 또는 다음 대기 책의 쇼츠 요청 문구가 복사됩니다. 복사한 문구를 럭키에게 붙여넣으면 바로 제작·업로드합니다.</div>
+    <button type="button" class="footer-btn" id="copy-next">다음 1편 요청 문구 복사</button>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">복사됨!</div>
+
+<script>
+const DEFAULT_BOOKS = [
+  {
+    id: "zero-to-one",
+    ep: "EP.01",
+    source: "owned",
+    sourceLabel: "교보 2026.06",
+    category: "사업·전략",
+    title: "제로 투 원 (Zero to One)",
+    author: "피터 틸",
+    hook: "경쟁은 패자들이나 하는 것이다. 진짜 돈은 '독점'에서 나온다.",
+    summary: "남들이 하는 걸 10% 더 잘하는 수평적 진보(1→n)가 아니라, 세상에 없던 무언가를 만드는 수직적 진보(0→1)를 해야 한다. 작은 시장을 먼저 100% 장악한 뒤 넓혀 가는 것이 사업의 정석이다."
+  },
+  {
+    id: "money-equation",
+    ep: "EP.02",
+    source: "owned",
+    sourceLabel: "교보 2026.04",
+    category: "경제·자산",
+    title: "돈의 방정식",
+    author: "모건 하우절 계열 / 재무",
+    hook: "얼마를 버느냐보다 '얼마를 지키고 시스템에 태우느냐'가 부를 가른다.",
+    summary: "수입이 커져도 소비와 리스크 관리가 따라가지 못하면 순자산은 늘지 않는다. 현금흐름을 만드는 자산과 레버리지의 경계를 숫자로 다루는 태도가 핵심이다."
+  },
+  {
+    id: "tech-republic",
+    ep: "EP.03",
+    source: "owned",
+    sourceLabel: "교보 2026.07",
+    category: "기술·패권",
+    title: "The Technological Republic",
+    author: "알렉산더 카프 · 니콜라스 자미스카",
+    hook: "소프트웨어는 단순한 앱이 아니라 국가와 산업의 생존 무기다.",
+    summary: "팔란티어 CEO가 실리콘밸리의 소비재 편중을 비판하며, AI·국방·인프라 같은 진짜 난제를 푸는 기술 기업의 역할을 짚는다. 기술이 현장과 결합할 때 압도적 가치가 생긴다."
+  },
+  {
+    id: "entropy",
+    ep: "EP.04",
+    source: "owned",
+    sourceLabel: "교보 2026.06",
+    category: "통찰·에너지",
+    title: "엔트로피",
+    author: "제레미 리프킨",
+    hook: "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다.",
+    summary: "무한 성장을 전제로 한 산업 구조의 한계를 열역학 제2법칙으로 풀어낸다. 적게 쓰고 오래 버티며 구조를 단순화하는 시스템이 왜 살아남는지 보여준다."
+  },
+  {
+    id: "500-arch",
+    ep: "EP.05",
+    source: "owned",
+    sourceLabel: "교보 2026.04",
+    category: "건축·인문",
+    title: "500가지 건축으로 읽는 세계사",
+    author: "인문·건축",
+    hook: "건물은 돌과 콘크리트가 아니라, 그 시대의 돈과 권력이 남긴 가장 솔직한 기록이다.",
+    summary: "고대 신전부터 현대 마천루까지 건축의 재료와 구조가 바뀔 때마다 도시의 부와 생활 방식도 함께 움직였다. 공간을 읽으면 자산의 흐름이 보인다."
+  },
+  {
+    id: "inner-strength",
+    ep: "EP.06",
+    source: "owned",
+    sourceLabel: "교보 2026.04",
+    category: "심리·멘탈",
+    title: "내면 근력 · 인간력",
+    author: "김주환 외",
+    hook: "외부 변수에 흔들리지 않는 사람은 멘탈이 센 게 아니라 '회복 루틴'이 빠르다.",
+    summary: "스트레스와 위기 앞에서 무너지지 않는 힘은 타고나는 성격이 아니라 훈련되는 근력이다. 감정을 객관화하고 바로 다음 행동으로 옮기는 습관이 차이를 만든다."
+  },
+  {
+    id: "eurasia",
+    ep: "EP.07",
+    source: "owned",
+    sourceLabel: "교보 2026.06",
+    category: "역사·지정학",
+    title: "유라시아 견문 1~3",
+    author: "이병한",
+    hook: "지도를 바다 기준이 아니라 대륙 기준으로 뒤집어 보면 세계의 중심이 달라진다.",
+    summary: "유라시아 대륙을 직접 횡단하며 써 내려간 지정학·문명 답사기. 한반도와 동아시아의 미래를 서구 중심 시선 밖에서 입체적으로 바라보게 한다."
+  },
+  {
+    id: "karamazov",
+    ep: "EP.08",
+    source: "owned",
+    sourceLabel: "교보 2026.06",
+    category: "고전·인간",
+    title: "카라마조프가의 형제들",
+    author: "도스토옙스키",
+    hook: "인간 안에는 욕망과 이성과 선함이 동시에 산다. 어떤 질문을 품고 사느냐가 인생이다.",
+    summary: "한 집안의 비극을 통해 신, 자유의지, 도덕과 욕망의 충돌을 끝까지 밀어붙인 고전. 바쁜 일상 속에서도 '나는 왜 이 선택을 하는가'를 되묻게 만든다."
+  },
+  {
+    id: "anna-karenina",
+    ep: "EP.09",
+    source: "owned",
+    sourceLabel: "교보 2026.06",
+    category: "고전·관계",
+    title: "안나 카레니나",
+    author: "톨스토이",
+    hook: "행복한 가정은 모두 닮았지만, 불행한 가정은 저마다의 이유로 불행하다.",
+    summary: "화려한 욕망의 대가와 묵묵한 일상의 가치를 대비시키며, 진짜 안정과 기쁨이 어디서 오는지 묻는다. 시대가 바뀌어도 인간관계의 본질은 변하지 않는다."
+  },
+  {
+    id: "dune",
+    ep: "EP.10",
+    source: "owned",
+    sourceLabel: "교보 2026.01",
+    category: "SF·전략",
+    title: "듄 (Dune) 1~6",
+    author: "프랭크 허버트",
+    hook: "가장 척박한 사막에서 가장 귀한 자원이 나온다. 위기를 통제하는 자가 판을 짠다.",
+    summary: "자원(스파이스), 생태, 종교, 정치가 얽힌 거대한 세계관 속에서 미래를 보는 자의 책임과 권력의 속성을 파헤친다. 장기 판세를 읽는 감각을 키우는 작품."
+  },
+  {
+    id: "running-murakami",
+    ep: "EP.11",
+    source: "owned",
+    sourceLabel: "교보 2026.04",
+    category: "루틴·집중",
+    title: "달리기를 말할 때 내가 하고 싶은 이야기",
+    author: "무라카미 하루키",
+    hook: "창작과 사업은 재능 싸움이 아니라, 매일 같은 시간에 버텨 내는 체력 싸움이다.",
+    summary: "30년 넘게 소설을 쓰며 매일 달린 하루키의 기록. 영감보다 중요한 것은 지치지 않는 몸과 흔들리지 않는 루틴이라는 단순한 진리를 증명한다."
+  },
+  {
+    id: "catcher-rye",
+    ep: "EP.12",
+    source: "owned",
+    sourceLabel: "교보 2026.06",
+    category: "고전·성장",
+    title: "호밀밭의 파수꾼",
+    author: "J.D. 샐린저",
+    hook: "세상의 가식이 싫다면, 결국 내가 지키고 싶은 순수한 기준 하나를 품어야 한다.",
+    summary: "어른들의 위선과 타협을 거부하며 방황하는 홀든 콜필드의 사흘. 세속의 규칙에 익숙해질수록 초심과 자기만의 선을 기억하게 만든다."
+  },
+  {
+    id: "rec-almanack",
+    ep: "EP.13",
+    source: "rec",
+    sourceLabel: "맞춤 추천",
+    category: "레버리지·부",
+    title: "나발 라비칸트의 알마낙",
+    author: "에릭 조르겐슨",
+    hook: "내가 자는 동안에도 돈을 벌어다 주는 코드와 미디어를 소유하라.",
+    summary: "시간을 팔아 돈을 버는 노동에서 벗어나, 특수 지식·책임감·무허가 레버리지(AI·콘텐츠·소프트웨어)로 부와 자유를 동시에 설계하는 실전 철학서."
+  },
+  {
+    id: "rec-4hour",
+    ep: "EP.14",
+    source: "rec",
+    sourceLabel: "맞춤 추천",
+    category: "자동화·1인사업",
+    title: "나는 4시간만 일한다",
+    author: "팀 페리스",
+    hook: "목표는 은퇴가 아니라, 내가 없어도 돌아가는 현금흐름과 시간의 자유다.",
+    summary: "대표의 주간 노동 시간을 최소화하고(주 6시간 이하), 테스트 판매로 수요를 먼저 검증한 뒤 자동화 시스템을 붙이는 방법론을 구체적으로 다룬다."
+  },
+  {
+    id: "rec-100m-offers",
+    ep: "EP.15",
+    source: "rec",
+    sourceLabel: "맞춤 추천",
+    category: "제안·판매",
+    title: "$100M Offers (거절할 수 없는 제안)",
+    author: "알렉스 호모지",
+    hook: "안 팔리는 이유는 마케팅이 아니라, 고객 입장에서 '안 사면 손해'인 제안이 아니기 때문이다.",
+    summary: "가격을 낮춰 경쟁하지 않고 결과물의 확실성·속도·리스크 제거를 묶어 고단가로 파는 법. B2B 검증 서비스와 디지털 상품 설계에 바로 쓰인다."
+  },
+  {
+    id: "rec-millionaire-fastlane",
+    ep: "EP.16",
+    source: "rec",
+    sourceLabel: "맞춤 추천",
+    category: "시스템·사업",
+    title: "부의 추월차선",
+    author: "엠제이 드마코",
+    hook: "시간과 돈이 묶여 있는 한 아무리 아껴도 느린 차선이다. '시스템'으로 갈아타라.",
+    summary: "소비자가 아니라 생산자의 위치에 서서, 통제 가능하고 복제 가능하며 내가 빠져도 돌아가는 비즈니스 나무를 심는 기준을 5가지 계명(CENTS)으로 정리한다."
+  },
+  {
+    id: "rec-e-myth",
+    ep: "EP.17",
+    source: "rec",
+    sourceLabel: "맞춤 추천",
+    category: "매뉴얼·확장",
+    title: "왜 사장들은 사업이 아니라 일만 하는가 (E-Myth)",
+    author: "마이클 거버",
+    hook: "전문가가 자기 기술로 가게를 열면, 결국 자기 회사의 가장 바쁜 직원이 된다.",
+    summary: "기술자 마인드를 버리고 회사를 '프랜차이즈 매뉴얼'처럼 시스템화해야 대표가 현장을 떠나도 사업이 굴러간다는 고전 경영서."
+  },
+  {
+    id: "rec-psychology-money",
+    ep: "EP.18",
+    source: "rec",
+    sourceLabel: "맞춤 추천",
+    category: "투자·태도",
+    title: "돈의 심리학",
+    author: "모건 하우절",
+    hook: "부의 진짜 배당금은 비싼 차가 아니라 '내 시간을 내 마음대로 쓸 자유'다.",
+    summary: "똑똑한 계산보다 오만하지 않은 태도, 부자가 되는 기술보다 부를 지키는 겸손과 여유 자금의 힘이 인생의 판을 바꾼다는 걸 20가지 이야기로 전한다."
+  }
+];
+
+let currentFilter = "all";
+
+function getCustomBooks() {
+  try {
+    return JSON.parse(localStorage.getItem("kd_custom_books") || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCustomBooks(arr) {
+  localStorage.setItem("kd_custom_books", JSON.stringify(arr));
+}
+
+function getStatus(id) {
+  return localStorage.getItem("kd_status_" + id) || "queue"; // queue | priority | done
+}
+
+function setStatus(id, st) {
+  localStorage.setItem("kd_status_" + id, st);
+  render();
+}
+
+function allBooks() {
+  return [...getCustomBooks(), ...DEFAULT_BOOKS];
+}
+
+function render() {
+  const books = allBooks();
+  let queueCnt = 0, doneCnt = 0;
+  books.forEach(b => {
+    const st = getStatus(b.id);
+    if (st === "done") doneCnt++;
+    else queueCnt++;
+  });
+  document.getElementById("cnt-total").textContent = books.length;
+  document.getElementById("cnt-queue").textContent = queueCnt;
+  document.getElementById("cnt-done").textContent = doneCnt;
+
+  const filtered = books.filter(b => {
+    const st = getStatus(b.id);
+    if (currentFilter === "owned") return b.source === "owned";
+    if (currentFilter === "rec") return b.source === "rec";
+    if (currentFilter === "priority") return st === "priority";
+    if (currentFilter === "done") return st === "done";
+    return true;
+  });
+
+  const grid = document.getElementById("book-grid");
+  grid.innerHTML = "";
+  filtered.forEach(b => {
+    const st = getStatus(b.id);
+    const card = document.createElement("article");
+    card.className = "card" + (st === "priority" ? " priority" : "") + (st === "done" ? " done" : "");
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="ep-badge">${b.ep} · ${b.category}</span>
+        <span class="src-tag">${b.sourceLabel}</span>
+      </div>
+      <div class="book-head">
+        <div class="book-title">${escapeHtml(b.title)}</div>
+        <div class="book-meta">${escapeHtml(b.author)}</div>
+      </div>
+      <div class="hook-box">"${escapeHtml(b.hook)}"</div>
+      <p class="summary">${escapeHtml(b.summary)}</p>
+      <div class="card-actions">
+        <div class="status-group">
+          <button class="st-btn ${st === "queue" ? "active-queue" : ""}" data-st="queue">대기</button>
+          <button class="st-btn ${st === "priority" ? "active-priority" : ""}" data-st="priority">오늘 우선</button>
+          <button class="st-btn ${st === "done" ? "active-done" : ""}" data-st="done">송출 완료</button>
+        </div>
+        <button type="button" class="send-link" data-copy="${b.id}">쇼츠 요청 문구 복사</button>
+      </div>
+    `;
+
+    card.querySelectorAll(".st-btn").forEach(btn => {
+      btn.addEventListener("click", () => setStatus(b.id, btn.dataset.st));
+    });
+    grid.appendChild(card);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter = btn.dataset.filter;
+  render();
+});
+
+document.getElementById("toggle-add").addEventListener("click", () => {
+  document.getElementById("add-box").classList.toggle("open");
+});
+
+document.getElementById("btn-add-save").addEventListener("click", () => {
+  const title = document.getElementById("in-title").value.trim();
+  if (!title) return;
+  const author = document.getElementById("in-author").value.trim() || "직접 추가";
+  const hook = document.getElementById("in-hook").value.trim() || `${title}에서 건진 오늘의 한 줄`;
+  const summary = document.getElementById("in-summary").value.trim() || "쇼츠 제작 시 핵심 요약 3줄을 자동으로 정리해 담습니다.";
+  const custom = getCustomBooks();
+  const id = "custom-" + Date.now();
+  custom.unshift({
+    id,
+    ep: "NEW",
+    source: "owned",
+    sourceLabel: "직접 추가",
+    category: "내 서재",
+    title,
+    author,
+    hook,
+    summary
+  });
+  saveCustomBooks(custom);
+  localStorage.setItem("kd_status_" + id, "priority");
+  document.getElementById("in-title").value = "";
+  document.getElementById("in-author").value = "";
+  document.getElementById("in-hook").value = "";
+  document.getElementById("in-summary").value = "";
+  document.getElementById("add-box").classList.remove("open");
+  render();
+});
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(
+      () => showToast("복사됨! 럭키에게 붙여넣어 주세요"),
+      () => { fallbackCopy(text); showToast("복사됨! 럭키에게 붙여넣어 주세요"); }
+    );
+  } else {
+    fallbackCopy(text);
+    showToast("복사됨! 럭키에게 붙여넣어 주세요");
+  }
+}
+
+function shortsRequest(b) {
+  return `김독서 채널에 《${b.title}》 쇼츠 1편 만들어서 올려주세요. 한 줄 메시지: "${b.hook}"`;
+}
+
+document.getElementById("book-grid").addEventListener("click", e => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  const b = allBooks().find(x => x.id === btn.dataset.copy);
+  if (!b) return;
+  copyText(shortsRequest(b));
+});
+
+document.getElementById("copy-next").addEventListener("click", () => {
+  const books = allBooks();
+  const pick = books.find(b => getStatus(b.id) === "priority")
+    || books.find(b => getStatus(b.id) !== "done");
+  if (!pick) { showToast("대기 중인 책이 없어요"); return; }
+  copyText(shortsRequest(pick));
+});
+
+render();
+</script>
+</body>
+</html>
