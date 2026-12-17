@@ -425,6 +425,212 @@
     max-width: calc(100vw - 32px);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 📊 성과 & R&D */
+  .perf-summary {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .perf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .perf-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .perf-more {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ribbon);
+    white-space: nowrap;
+  }
+  .perf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .perf-chip {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--tag-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--ink-soft);
+  }
+  .perf-chip strong {
+    color: var(--ink);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .perf-rnd {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.45;
+  }
+  .perf-rnd strong { color: var(--ink); }
+
+  .analytics-panel { display: none; }
+  .analytics-panel.open { display: block; }
+  .an-block { margin-bottom: 18px; }
+  .an-block-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .an-updated {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .ch-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 720px) {
+    .ch-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .ch-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .ch-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .ch-name {
+    font-family: 'Hahmlet', serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .ch-handle {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .ch-nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 8px 0 6px;
+    align-items: flex-end;
+  }
+  .ch-num-label {
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    display: block;
+  }
+  .ch-num-val {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .ch-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .status-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .status-pill.live { background: var(--done-bg); color: var(--done-ink); }
+  .status-pill.wait { background: var(--ribbon-soft); color: var(--ribbon); }
+
+  .vid-list { display: flex; flex-direction: column; gap: 8px; }
+  .vid-row {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 13px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .vid-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .vid-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 6px;
+  }
+  .vid-meta {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    flex-wrap: wrap;
+  }
+  .vid-meta strong {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .rnd-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rnd-list li {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--ribbon);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .rnd-next {
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
 </style>
 </head>
 <body>
@@ -454,6 +660,15 @@
     </div>
   </section>
 
+  <div class="perf-summary" id="perf-summary" role="button" tabindex="0" aria-label="채널 성과와 R&D 현황 보기">
+    <div class="perf-head">
+      <span class="perf-title">📊 성과 &amp; R&amp;D</span>
+      <span class="perf-more">자세히 보기 →</span>
+    </div>
+    <div class="perf-chips" id="perf-chips"></div>
+    <p class="perf-rnd" id="perf-rnd">채널 성과를 불러오는 중…</p>
+  </div>
+
   <div class="controls">
     <div class="tabs" id="tabs">
       <button class="tab active" data-filter="all">전체</button>
@@ -461,6 +676,7 @@
       <button class="tab" data-filter="rec">관심 추천</button>
       <button class="tab" data-filter="priority">오늘 우선</button>
       <button class="tab" data-filter="done">송출 완료</button>
+      <button class="tab" data-filter="analytics">📊 성과 &amp; R&amp;D</button>
     </div>
     <button class="add-toggle" id="toggle-add">+ 책 직접 추가</button>
   </div>
@@ -475,6 +691,8 @@
     <textarea id="in-summary" placeholder="3줄 요약 또는 꼭 넣고 싶은 핵심 포인트 (비워두면 럭키가 정리해 채워요)"></textarea>
     <button class="btn-save" id="btn-add-save">목록에 추가하기</button>
   </section>
+
+  <section class="analytics-panel" id="analytics-panel"></section>
 
   <main class="grid" id="book-grid"></main>
 
@@ -687,6 +905,8 @@ const DEFAULT_BOOKS = [
   }
 ];
 
+const DEFAULT_ANALYTICS = {"updated_at": "2026-12-17T13:06:07+09:00", "source": "YouTube Studio 확인값 (2026-12-17)", "channels": [{"id": "kim-dokseo", "name": "김독서", "handle": "@김독서7", "subscribers": 1, "videos": "3 공개 + EP.04 예약", "status": "운영 중", "note": "매일 07:30·20:30 예약 공개 (자동 송출)"}, {"id": "kim-health", "name": "김헬스", "handle": "@김헬스7", "subscribers": 3, "videos": "-", "status": "운영 중", "note": "12/14 하체·둔근 루틴 쇼츠 공개 · v3 검수 대기"}, {"id": "kim-golf", "name": "김골프", "handle": "@김골프7", "subscribers": "-", "videos": "59 비공개", "status": "이관 완료", "note": "인스타 릴스 59개 비공개 업로드 · 공개 전환 대기"}, {"id": "kim-art", "name": "김미술", "handle": "@김미술7", "subscribers": 0, "videos": "-", "status": "세팅 완료", "note": "김독서 틀 프로필·배너 적용"}, {"id": "kim-music", "name": "김음악", "handle": "@김음악7", "subscribers": 0, "videos": "-", "status": "세팅 완료", "note": "프로필·배너 세팅 완료"}], "top_videos": [{"ep": "EP.04", "book": "엔트로피", "title": "열심히 할수록 망한다? | 엔트로피 (제레미 리프킨) · 김독서", "views": 0, "status": "예약", "published": "2026-12-18 13:00 KST", "url": "https://www.youtube.com/shorts/l9iwlA9H8hE"}, {"ep": "EP.03", "book": "기술공화국 선언", "title": "소프트웨어는 국가와 산업의 생존 무기다 | 기술공화국 선언 #독서 #쇼츠 #김독서", "views": 3, "status": "공개", "published": "2026-12-17", "url": "https://youtube.com/shorts/Th47fMx2VbI"}, {"ep": "EP.06", "book": "내면 근력 · 인간력", "title": "멘탈이 센 게 아니라 회복 루틴이 빠르다 | 내면 근력 · 인간력 #독서 #쇼츠 #김독서", "views": 4, "status": "공개", "published": "2026-12-17", "url": "https://youtube.com/shorts/XK83V60hse8"}, {"ep": "EP.01", "book": "제로 투 원", "title": "제로 투 원 (피터 틸) — 경쟁은 패자들이나 하는 것 | 김독서 EP.01 #제로투원 #피터틸 #책추천", "views": 8, "status": "공개", "published": "2026-12-17", "url": "https://youtube.com/shorts/H5el_UXXVVc"}]};
+const DEFAULT_RND = {"updated_at": "2026-12-17T13:06:07+09:00", "source": "work/kimdokseo_rnd_log.md", "latest": ["0~1.2초 썸네일 커버: 작은 책 제목 대신 고대비 빅 카피 1줄 + 강렬한 비주얼", "오늘의 이슈 훅: 책 소개 대신 0~3초 실제 이슈·시청자 고통으로 시작 (결론 스포 금지)", "철학 필터: 문제 해결 우선 · 시스템/레버리지 · 통념 반박 · 70점 빠른 실행", "최적 2타임: 07:30 KST(출근·아침) / 20:30 KST(저녁·해외 교차) 예약 공개, 반응 보고 자동 조정"], "next_check": "이슈형 훅 + 고대비 0초 썸네일 적용 후 조회수·초기 3초 이탈률 확인 (10편 이상 시 홈 탭 인기 Shorts·추천 채널 정비)"};
 let currentFilter = "all";
 let remoteState = null;
 let remoteLoaded = false;
@@ -752,7 +972,7 @@ function setStatus(id, st) {
 function normalizeState(j) {
   if (!j) return null;
   if (Array.isArray(j)) {
-    return { books: j, dailyBooks: [], customBooks: [], status: {}, selectedBook: null, updatedAt: null };
+    return { books: j, dailyBooks: [], customBooks: [], status: {}, selectedBook: null, updatedAt: null, analytics: null, rnd: null };
   }
   const arr = (...keys) => {
     for (const k of keys) if (Array.isArray(j[k])) return j[k];
@@ -764,7 +984,9 @@ function normalizeState(j) {
     customBooks: arr("customBooks", "kd_custom_books", "custom") || [],
     status: {},
     selectedBook: j.selectedBook || j.kd_selected_book || null,
-    updatedAt: j.updatedAt || j.updated_at || null
+    updatedAt: j.updatedAt || j.updated_at || null,
+    analytics: j.analytics || null,
+    rnd: j.rnd || null
   };
   const st = j.status || j.statuses || j.kd_status || null;
   if (Array.isArray(st)) {
@@ -817,7 +1039,9 @@ async function loadRemoteState() {
         customBooks: bj.customBooks || bj.kd_custom_books || bj.custom || [],
         status: sj,
         selectedBook: (status && (status.selectedBook || status.kd_selected_book)) || null,
-        updatedAt: (status && status.updatedAt) || bj.updatedAt || null
+        updatedAt: (status && status.updatedAt) || bj.updatedAt || null,
+        analytics: bj.analytics || (status && status.analytics) || null,
+        rnd: bj.rnd || (status && status.rnd) || null
       });
       remoteState.loadedFrom = "data/books.json";
       return remoteState;
@@ -882,7 +1106,157 @@ function updateFooterNote() {
   }
 }
 
+
+// --- 📊 성과 & R&D ---------------------------------------------------------
+function readLocalObj(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function getAnalytics() {
+  if (typeof remoteState !== "undefined" && remoteState && remoteState.analytics && Array.isArray(remoteState.analytics.channels)) return remoteState.analytics;
+  const local = readLocalObj("kd_analytics");
+  if (local && Array.isArray(local.channels)) return local;
+  return DEFAULT_ANALYTICS;
+}
+
+function getRnd() {
+  if (typeof remoteState !== "undefined" && remoteState && remoteState.rnd && Array.isArray(remoteState.rnd.latest)) return remoteState.rnd;
+  const local = readLocalObj("kd_rnd");
+  if (local && Array.isArray(local.latest)) return local;
+  return DEFAULT_RND;
+}
+
+function fmtVal(v) {
+  return (v === null || v === undefined || v === "") ? "-" : String(v);
+}
+
+function formatStamp(s) {
+  if (!s) return "";
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return String(s);
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function renderPerfSummary() {
+  const a = getAnalytics();
+  const r = getRnd();
+  const chips = document.getElementById("perf-chips");
+  if (chips && a) {
+    const videos = Array.isArray(a.top_videos) ? a.top_videos : [];
+    const live = videos.filter(v => v.status === "공개").length;
+    const scheduled = videos.filter(v => v.status !== "공개").length;
+    let totalViews = 0;
+    videos.forEach(v => { const n = Number(v.views); if (isFinite(n)) totalViews += n; });
+    const chs = Array.isArray(a.channels) ? a.channels : [];
+    const dok = chs.find(c => c.id === "kim-dokseo") || chs[0] || {};
+    chips.innerHTML = `
+      <span class="perf-chip">김독서 구독자 <strong>${escapeHtml(fmtVal(dok.subscribers))}</strong></span>
+      <span class="perf-chip">공개 <strong>${live}</strong>편</span>
+      <span class="perf-chip">예약 <strong>${scheduled}</strong>편</span>
+      <span class="perf-chip">누적 조회 <strong>${totalViews}</strong></span>
+    `;
+  }
+  const rndEl = document.getElementById("perf-rnd");
+  if (rndEl && r && Array.isArray(r.latest) && r.latest.length) {
+    rndEl.innerHTML = `<strong>최신 R&D</strong> · ${escapeHtml(r.latest[0])}`;
+  }
+}
+
+function renderAnalytics() {
+  const panel = document.getElementById("analytics-panel");
+  if (!panel) return;
+  const a = getAnalytics();
+  const r = getRnd();
+  const channels = (a && Array.isArray(a.channels)) ? a.channels : [];
+  const videos = (a && Array.isArray(a.top_videos)) ? a.top_videos : [];
+  const rndLines = (r && Array.isArray(r.latest)) ? r.latest : [];
+
+  const chHtml = channels.map(c => `
+    <article class="ch-card">
+      <div class="ch-top">
+        <span class="ch-name">${escapeHtml(c.name || "")}</span>
+        <span class="ch-handle">${escapeHtml(c.handle || "")}</span>
+      </div>
+      <div class="ch-nums">
+        <div><span class="ch-num-label">구독자</span><span class="ch-num-val">${escapeHtml(fmtVal(c.subscribers))}</span></div>
+        <div><span class="ch-num-label">영상</span><span class="ch-num-val">${escapeHtml(fmtVal(c.videos))}</span></div>
+        <div><span class="ch-num-label">상태</span><span class="status-pill ${c.status && c.status.indexOf("운영") === 0 ? "live" : ""}">${escapeHtml(fmtVal(c.status))}</span></div>
+      </div>
+      ${c.note ? `<p class="ch-note">${escapeHtml(c.note)}</p>` : ""}
+    </article>
+  `).join("");
+
+  const vidHtml = videos.map(v => {
+    const inner = `
+      <div class="vid-top">
+        <span class="ep-badge">${escapeHtml(v.ep || "")}${v.book ? " · " + escapeHtml(v.book) : ""}</span>
+        <span class="status-pill ${v.status === "공개" ? "live" : "wait"}">${escapeHtml(fmtVal(v.status))}</span>
+      </div>
+      <div class="vid-title">${escapeHtml(v.title || "")}</div>
+      <div class="vid-meta">
+        <span>조회수 <strong>${escapeHtml(fmtVal(v.views))}</strong></span>
+        <span>${escapeHtml(v.published || v.publish_at || "")}</span>
+      </div>`;
+    return v.url
+      ? `<a class="vid-row" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="vid-row">${inner}</div>`;
+  }).join("");
+
+  const rndHtml = rndLines.map(line => `<li>${escapeHtml(line)}</li>`).join("");
+
+  panel.innerHTML = `
+    <div class="an-block">
+      <h2 class="an-block-title">📊 채널별 현황 <span class="an-updated">${escapeHtml(formatStamp(a && a.updated_at) || "")}</span></h2>
+      <div class="ch-grid">${chHtml || '<p class="ch-note">채널 데이터가 없습니다.</p>'}</div>
+    </div>
+    <div class="an-block">
+      <h2 class="an-block-title">🎬 김독서 최근 영상 <span class="an-updated">조회수 · 상태</span></h2>
+      <div class="vid-list">${vidHtml || '<p class="ch-note">영상 데이터가 없습니다.</p>'}</div>
+    </div>
+    <div class="an-block">
+      <h2 class="an-block-title">🧪 R&amp;D 개선 포인트 <span class="an-updated">${escapeHtml(formatStamp(r && r.updated_at) || "")}</span></h2>
+      <ul class="rnd-list">${rndHtml}</ul>
+      ${r && r.next_check ? `<div class="rnd-next"><strong>다음 확인:</strong> ${escapeHtml(r.next_check)}</div>` : ""}
+    </div>
+  `;
+}
+
+function openAnalyticsTab() {
+  currentFilter = "analytics";
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.filter === "analytics"));
+  render();
+  const panel = document.getElementById("analytics-panel");
+  if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+(function () {
+  const perf = document.getElementById("perf-summary");
+  if (!perf) return;
+  perf.addEventListener("click", openAnalyticsTab);
+  perf.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAnalyticsTab(); }
+  });
+})();
+
 function render() {
+  renderPerfSummary();
+  const __panel = document.getElementById("analytics-panel");
+  const __gridEl = document.getElementById("book-grid");
+  if (currentFilter === "analytics") {
+    if (__panel) { __panel.classList.add("open"); renderAnalytics(); }
+    if (__gridEl) __gridEl.style.display = "none";
+    const __tg = document.getElementById("toggle-add"); if (__tg) __tg.style.display = "none";
+    const __ab = document.getElementById("add-box"); if (__ab) __ab.classList.remove("open");
+    updateFooterNote();
+    return;
+  }
+  if (__panel) __panel.classList.remove("open");
+  if (__gridEl) __gridEl.style.display = "";
+  const __tg2 = document.getElementById("toggle-add"); if (__tg2) __tg2.style.display = "";
   const books = allBooks();
   const sel = getSelectedBook();
   let queueCnt = 0, doneCnt = 0;
