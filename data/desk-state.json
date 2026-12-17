@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T13:06:07+09:00",
+  "updatedAt": "2026-12-17T13:07:28+09:00",
   "books": [
     {
       "id": "zero-to-one",
@@ -207,7 +207,7 @@
     "zero-to-one": "done",
     "tech-republic": "done",
     "inner-strength": "done",
-    "entropy": "priority"
+    "entropy": "done"
   },
   "selectedBook": {
     "id": "entropy",
@@ -217,7 +217,7 @@
     "hook": "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다."
   },
   "analytics": {
-    "updated_at": "2026-12-17T13:06:07+09:00",
+    "updated_at": "2026-12-17T13:07:28+09:00",
     "source": "YouTube Studio 확인값 (2026-12-17)",
     "channels": [
       {
@@ -306,7 +306,7 @@
     ]
   },
   "rnd": {
-    "updated_at": "2026-12-17T13:06:07+09:00",
+    "updated_at": "2026-12-17T13:07:28+09:00",
     "source": "work/kimdokseo_rnd_log.md",
     "latest": [
       "0~1.2초 썸네일 커버: 작은 책 제목 대신 고대비 빅 카피 1줄 + 강렬한 비주얼",
