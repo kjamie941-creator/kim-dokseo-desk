@@ -56,7 +56,7 @@
   .wrap {
     max-width: 960px;
     margin: 0 auto;
-    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    padding: 20px 16px calc(92px + env(safe-area-inset-bottom));
   }
 
   /* Masthead */
@@ -135,10 +135,9 @@
   }
   .tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    overflow-x: auto;
     min-width: 0;
-    padding-bottom: 2px;
   }
   .tab {
     border: 1px solid var(--line);
@@ -334,19 +333,78 @@
     border-color: var(--ink-muted);
   }
   .send-link {
-    font-family: inherit;
     font-size: 12px;
     font-weight: 700;
-    text-decoration: none;
+    border: none;
+    cursor: pointer;
     background: var(--pick-bg);
     color: var(--pick-ink);
-    border: 1px solid var(--pick-bg);
     padding: 6px 11px;
     border-radius: 5px;
     white-space: nowrap;
-    cursor: pointer;
   }
-  .send-link:active { transform: translateY(1px); }
+  .send-link.selected {
+    background: var(--ribbon);
+    color: #FFFFFF;
+  }
+
+  /* Footer action */
+  .footer-bar {
+    position: sticky;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    z-index: 20;
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .footer-note {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    flex: 1 1 180px;
+  }
+  .footer-note strong {
+    color: var(--ink);
+  }
+  .footer-btn {
+    text-decoration: none;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    background: var(--ribbon);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .sync-line {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin: 6px 0 0;
+  }
+  .sel-mark {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ribbon);
+    border: 1px solid var(--ribbon);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-left: 4px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
   .toast {
     position: fixed;
     left: 50%;
@@ -367,37 +425,6 @@
     max-width: calc(100vw - 32px);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  /* Footer action */
-  .footer-bar {
-    margin-top: 18px;
-    padding: 14px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .footer-note {
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-  .footer-btn {
-    font-family: inherit;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    background: var(--ribbon);
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 9px 14px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
 </style>
 </head>
 <body>
@@ -409,6 +436,7 @@
     </div>
     <h1>김독서 매일 연재 보드</h1>
     <p class="mast-sub">내가 읽은 책과 관심 책의 핵심 요약·한 줄 메시지를 모아 매일 1편씩 쇼츠로 내보내는 서재입니다.</p>
+    <p class="sync-line" id="sync-note">데이터 불러오는 중…</p>
   </header>
 
   <section class="stats">
@@ -451,7 +479,7 @@
   <main class="grid" id="book-grid"></main>
 
   <footer class="footer-bar">
-    <div class="footer-note">상태를 바꾼 뒤 아래 버튼을 누르면 ‘오늘 우선’ 또는 다음 대기 책의 쇼츠 요청 문구가 복사됩니다. 복사한 문구를 럭키에게 붙여넣으면 바로 제작·업로드합니다.</div>
+    <div class="footer-note" id="footer-note">책 카드의 <strong>쇼츠 요청 문구 복사</strong>를 누르면 럭키에게 붙여넣을 요청 문구가 복사됩니다.</div>
     <button type="button" class="footer-btn" id="copy-next">다음 1편 요청 문구 복사</button>
   </footer>
 </div>
@@ -660,34 +688,203 @@ const DEFAULT_BOOKS = [
 ];
 
 let currentFilter = "all";
+let remoteState = null;
+let remoteLoaded = false;
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const v = JSON.parse(raw);
+    return v == null ? fallback : v;
+  } catch (e) { return fallback; }
+}
 
 function getCustomBooks() {
-  try {
-    return JSON.parse(localStorage.getItem("kd_custom_books") || "[]");
-  } catch (e) {
-    return [];
-  }
+  const v = readJSON("kd_custom_books", []);
+  return Array.isArray(v) ? v : [];
 }
 
 function saveCustomBooks(arr) {
-  localStorage.setItem("kd_custom_books", JSON.stringify(arr));
+  try { localStorage.setItem("kd_custom_books", JSON.stringify(arr)); } catch (e) {}
+}
+
+function getLocalDailyBooks() {
+  const v = readJSON("kd_daily_books", []);
+  return Array.isArray(v) ? v : [];
+}
+
+function getSelectedBook() {
+  const local = readJSON("kd_selected_book", null);
+  if (local && local.id) return local;
+  if (remoteState && remoteState.selectedBook && remoteState.selectedBook.id) return remoteState.selectedBook;
+  return null;
+}
+
+function setSelectedBook(b) {
+  try {
+    localStorage.setItem("kd_selected_book", JSON.stringify({
+      id: b.id, ep: b.ep, title: b.title, author: b.author, hook: b.hook
+    }));
+  } catch (e) {}
 }
 
 function getStatus(id) {
-  return localStorage.getItem("kd_status_" + id) || "queue"; // queue | priority | done
+  try {
+    const local = localStorage.getItem("kd_status_" + id);
+    if (local) return local; // 로컬 수정분이 원격 상태를 덮어쓴다
+  } catch (e) {}
+  if (remoteState && remoteState.status && remoteState.status[id]) return remoteState.status[id];
+  return "queue"; // queue | priority | done
 }
 
 function setStatus(id, st) {
-  localStorage.setItem("kd_status_" + id, st);
+  try { localStorage.setItem("kd_status_" + id, st); } catch (e) {}
   render();
 }
 
+function normalizeState(j) {
+  if (!j) return null;
+  if (Array.isArray(j)) {
+    return { books: j, dailyBooks: [], customBooks: [], status: {}, selectedBook: null, updatedAt: null };
+  }
+  const arr = (...keys) => {
+    for (const k of keys) if (Array.isArray(j[k])) return j[k];
+    return null;
+  };
+  const state = {
+    books: arr("books", "DEFAULT_BOOKS", "defaultBooks"),
+    dailyBooks: arr("dailyBooks", "kd_daily_books", "daily") || [],
+    customBooks: arr("customBooks", "kd_custom_books", "custom") || [],
+    status: {},
+    selectedBook: j.selectedBook || j.kd_selected_book || null,
+    updatedAt: j.updatedAt || j.updated_at || null
+  };
+  const st = j.status || j.statuses || j.kd_status || null;
+  if (Array.isArray(st)) {
+    st.forEach(x => {
+      if (x && x.id) state.status[x.id] = x.status || x.state || x.value || "queue";
+    });
+  } else if (st && typeof st === "object") {
+    Object.keys(st).forEach(k => {
+      const v = st[k];
+      if (typeof v === "string") state.status[k] = v;
+      else if (v && typeof v.status === "string") state.status[k] = v.status;
+    });
+  }
+  Object.keys(j).forEach(k => {
+    if (k.indexOf("kd_status_") === 0 && typeof j[k] === "string") state.status[k.slice(10)] = j[k];
+  });
+  if (typeof state.selectedBook === "string") {
+    try { state.selectedBook = JSON.parse(state.selectedBook); } catch (e) { state.selectedBook = null; }
+  }
+  return state;
+}
+
+async function fetchJSON(url) {
+  const sep = url.indexOf("?") >= 0 ? "&" : "?";
+  const r = await fetch(url + sep + "_=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+async function loadRemoteState() {
+  // 1) 통합 데이터 파일 우선 (스케줄이 이 파일만 갱신한다)
+  try {
+    const j = await fetchJSON("data/desk-state.json");
+    remoteState = normalizeState(j);
+    if (remoteState) remoteState.loadedFrom = "data/desk-state.json";
+    return remoteState;
+  } catch (e) {}
+  // 2) 분리 파일 fallback: data/books.json + data/status.json
+  try {
+    const [books, status] = await Promise.all([
+      fetchJSON("data/books.json").catch(() => null),
+      fetchJSON("data/status.json").catch(() => null)
+    ]);
+    if (books || status) {
+      const bj = Array.isArray(books) ? { books: books } : (books || {});
+      const sj = (status && (status.status || status.statuses)) ? (status.status || status.statuses) : (status || {});
+      remoteState = normalizeState({
+        books: bj.books || bj.DEFAULT_BOOKS || bj.defaultBooks || null,
+        dailyBooks: bj.dailyBooks || bj.kd_daily_books || bj.daily || [],
+        customBooks: bj.customBooks || bj.kd_custom_books || bj.custom || [],
+        status: sj,
+        selectedBook: (status && (status.selectedBook || status.kd_selected_book)) || null,
+        updatedAt: (status && status.updatedAt) || bj.updatedAt || null
+      });
+      remoteState.loadedFrom = "data/books.json";
+      return remoteState;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function baseBooks() {
+  if (remoteState && Array.isArray(remoteState.books) && remoteState.books.length) return remoteState.books;
+  return DEFAULT_BOOKS;
+}
+
 function allBooks() {
-  return [...getCustomBooks(), ...DEFAULT_BOOKS];
+  // 순서: 로컬 직접 추가 → 원격 직접 추가 → 원격 일일 추천 → 로컬 일일 추천 → 기본 18권
+  const lists = [
+    ...getCustomBooks(),
+    ...((remoteState && remoteState.customBooks) || []),
+    ...((remoteState && remoteState.dailyBooks) || []),
+    ...getLocalDailyBooks(),
+    ...baseBooks()
+  ];
+  const seen = new Set();
+  const out = [];
+  for (const b of lists) {
+    if (!b || !b.id || seen.has(b.id)) continue;
+    seen.add(b.id);
+    out.push(b);
+  }
+  return out;
+}
+
+function formatUpdated(s) {
+  if (!s) return "";
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return String(s);
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function updateSyncNote() {
+  const el = document.getElementById("sync-note");
+  if (!el) return;
+  if (remoteState) {
+    const when = formatUpdated(remoteState.updatedAt);
+    el.textContent = "GitHub 동기화 · " + (remoteState.loadedFrom || "data/desk-state.json") + (when ? " · " + when : "");
+  } else if (remoteLoaded) {
+    el.textContent = "GitHub 데이터를 못 불러와 내장 기본 목록으로 표시 중";
+  }
+}
+
+function updateFooterNote() {
+  const note = document.getElementById("footer-note");
+  if (!note) return;
+  const sel = getSelectedBook();
+  if (sel && sel.title) {
+    const status = getStatus(sel.id);
+    const stateLabel = status === "done" ? "송출 완료" : status === "priority" ? "오늘 우선" : "대기";
+    note.innerHTML = `선택됨: <strong>${escapeHtml(sel.ep || "")} 《${escapeHtml(sel.title)}》</strong> · ${stateLabel} — 아래 버튼으로 요청 문구를 복사하세요`;
+  } else {
+    note.innerHTML = `책 카드의 <strong>쇼츠 요청 문구 복사</strong>를 누르면 럭키에게 붙여넣을 요청 문구가 복사됩니다.`;
+  }
 }
 
 function render() {
   const books = allBooks();
+  const sel = getSelectedBook();
   let queueCnt = 0, doneCnt = 0;
   books.forEach(b => {
     const st = getStatus(b.id);
@@ -697,6 +894,8 @@ function render() {
   document.getElementById("cnt-total").textContent = books.length;
   document.getElementById("cnt-queue").textContent = queueCnt;
   document.getElementById("cnt-done").textContent = doneCnt;
+  updateSyncNote();
+  updateFooterNote();
 
   const filtered = books.filter(b => {
     const st = getStatus(b.id);
@@ -711,16 +910,17 @@ function render() {
   grid.innerHTML = "";
   filtered.forEach(b => {
     const st = getStatus(b.id);
+    const isSel = sel && sel.id === b.id;
     const card = document.createElement("article");
     card.className = "card" + (st === "priority" ? " priority" : "") + (st === "done" ? " done" : "");
 
     card.innerHTML = `
       <div class="card-top">
-        <span class="ep-badge">${b.ep} · ${b.category}</span>
-        <span class="src-tag">${b.sourceLabel}</span>
+        <span class="ep-badge">${escapeHtml(b.ep)} · ${escapeHtml(b.category)}</span>
+        <span class="src-tag">${escapeHtml(b.sourceLabel)}</span>
       </div>
       <div class="book-head">
-        <div class="book-title">${escapeHtml(b.title)}</div>
+        <div class="book-title">${escapeHtml(b.title)}${isSel ? ' <span class="sel-mark">선택됨</span>' : ""}</div>
         <div class="book-meta">${escapeHtml(b.author)}</div>
       </div>
       <div class="hook-box">"${escapeHtml(b.hook)}"</div>
@@ -731,7 +931,7 @@ function render() {
           <button class="st-btn ${st === "priority" ? "active-priority" : ""}" data-st="priority">오늘 우선</button>
           <button class="st-btn ${st === "done" ? "active-done" : ""}" data-st="done">송출 완료</button>
         </div>
-        <button type="button" class="send-link" data-copy="${b.id}">쇼츠 요청 문구 복사</button>
+        <button type="button" class="send-link" data-copy="${escapeHtml(b.id)}">쇼츠 요청 문구 복사</button>
       </div>
     `;
 
@@ -740,12 +940,6 @@ function render() {
     });
     grid.appendChild(card);
   });
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, m => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
-  }[m]));
 }
 
 document.getElementById("tabs").addEventListener("click", e => {
@@ -781,7 +975,7 @@ document.getElementById("btn-add-save").addEventListener("click", () => {
     summary
   });
   saveCustomBooks(custom);
-  localStorage.setItem("kd_status_" + id, "priority");
+  try { localStorage.setItem("kd_status_" + id, "priority"); } catch (e) {}
   document.getElementById("in-title").value = "";
   document.getElementById("in-author").value = "";
   document.getElementById("in-hook").value = "";
@@ -832,18 +1026,28 @@ document.getElementById("book-grid").addEventListener("click", e => {
   if (!btn) return;
   const b = allBooks().find(x => x.id === btn.dataset.copy);
   if (!b) return;
+  setSelectedBook(b);
   copyText(shortsRequest(b));
+  render();
 });
 
 document.getElementById("copy-next").addEventListener("click", () => {
   const books = allBooks();
+  const sel = getSelectedBook();
   const pick = books.find(b => getStatus(b.id) === "priority")
+    || (sel && books.find(b => b.id === sel.id && getStatus(b.id) !== "done"))
     || books.find(b => getStatus(b.id) !== "done");
   if (!pick) { showToast("대기 중인 책이 없어요"); return; }
+  setSelectedBook(pick);
   copyText(shortsRequest(pick));
+  render();
 });
 
 render();
+loadRemoteState().then(() => {
+  remoteLoaded = true;
+  render();
+});
 </script>
 </body>
 </html>
