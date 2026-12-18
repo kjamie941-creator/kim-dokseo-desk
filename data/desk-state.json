@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T05:55:00+09:00",
+  "updatedAt": "2026-12-19T08:59:00+09:00",
   "books": [
     {
       "id": "zero-to-one",
@@ -432,7 +432,8 @@
     "rec-20261218-01": "done",
     "rec-20261218-02": "done",
     "rec-20261218-03": "done",
-    "rec-20261218-04": "done"
+    "rec-20261218-04": "done",
+    "rec-20261219-09": "done"
   },
   "selectedBook": {
     "id": "entropy",
@@ -442,7 +443,7 @@
     "hook": "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다."
   },
   "analytics": {
-    "updated_at": "2026-12-19T05:55:00+09:00",
+    "updated_at": "2026-12-19T08:59:00+09:00",
     "source": "YouTube Studio 확인값 (2026-12-19 05:34~05:54)",
     "channels": [
       {
@@ -450,9 +451,9 @@
         "name": "김독서",
         "handle": "@김독서7",
         "subscribers": 1,
-        "videos": "5 공개 + 4 예약",
+        "videos": "6 공개 + 4 예약",
         "status": "운영 중",
-        "note": "EP.10(117회) 역대 최고 · EP.11(12/20 07:30)·EP.12(12/20 20:30) 예약 완료 · EP.04 댓글 등록"
+        "note": "EP.10(117회)·EP.07(56회+) · EP.11·12·13(12/20) 예약 완료"
       },
       {
         "id": "kim-health",
@@ -492,6 +493,15 @@
       }
     ],
     "top_videos": [
+      {
+        "ep": "EP.13",
+        "book": "에센셜리즘 (Essentialism)",
+        "title": "취업자 81%가 AI 썼는데 77%는 더 바빴다 | 에센셜리즘",
+        "views": 0,
+        "status": "예약",
+        "published": "2026-12-20 08:45 KST",
+        "url": "https://youtube.com/shorts/zpxCvVbZ_ak"
+      },
       {
         "ep": "EP.12",
         "book": "타이탄의 도구들",
