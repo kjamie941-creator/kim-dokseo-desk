@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T05:06:00+09:00",
+  "updatedAt": "2026-12-20T05:58:00+09:00",
   "books": [
     {
       "id": "zero-to-one",
@@ -543,7 +543,9 @@
     "rec-20261218-02": "done",
     "rec-20261218-03": "done",
     "rec-20261218-04": "done",
-    "rec-20261219-09": "done"
+    "rec-20261219-09": "done",
+    "rec-20261218-05": "done",
+    "rec-20261219-01": "done"
   },
   "selectedBook": {
     "id": "entropy",
@@ -553,17 +555,17 @@
     "hook": "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다."
   },
   "analytics": {
-    "updated_at": "2026-12-19T08:59:00+09:00",
-    "source": "YouTube Studio 확인값 (2026-12-19 05:34~05:54)",
+    "updated_at": "2026-12-20T05:58:00+09:00",
+    "source": "YouTube Studio 확인값 (2026-12-20 05:35~05:56)",
     "channels": [
       {
         "id": "kim-dokseo",
         "name": "김독서",
         "handle": "@김독서7",
-        "subscribers": 1,
-        "videos": "6 공개 + 4 예약",
+        "subscribers": 2,
+        "videos": "7 공개 + 5 예약",
         "status": "운영 중",
-        "note": "EP.10(117회)·EP.07(56회+) · EP.11·12·13(12/20) 예약 완료"
+        "note": "EP.10(117회)·EP.07(105회) · EP.11~13(12/20) · EP.14·15(12/21) 예약 완료"
       },
       {
         "id": "kim-health",
@@ -572,7 +574,7 @@
         "subscribers": 3,
         "videos": "-",
         "status": "운영 중",
-        "note": "12/16 루틴 v7 검수 대기"
+        "note": "12/16 루틴 v7 (12/20 08:15) 공개 예약"
       },
       {
         "id": "kim-golf",
@@ -588,9 +590,9 @@
         "name": "김미술",
         "handle": "@김미술7",
         "subscribers": 0,
-        "videos": "-",
-        "status": "세팅 완료",
-        "note": "김독서 틀 프로필·배너 적용"
+        "videos": "3 공개",
+        "status": "운영 중",
+        "note": "쇼츠 3편 게시 · 틱톡(@gm18188282) 이관 완료"
       },
       {
         "id": "kim-music",
@@ -603,6 +605,24 @@
       }
     ],
     "top_videos": [
+      {
+        "ep": "EP.15",
+        "book": "자본 없는 자본주의 (데스크: 자본의 미래)",
+        "title": "공장 0개 회사가 10배 비싼 이유 | 자본 없는 자본주의",
+        "views": 0,
+        "status": "예약",
+        "published": "2026-12-21 20:30 KST",
+        "url": "https://youtube.com/shorts/jl43OsXuYIo"
+      },
+      {
+        "ep": "EP.14",
+        "book": "스틱! (Made to Stick)",
+        "title": "100만 회 vs 3초 컷, 결정적 차이 | 스틱!",
+        "views": 0,
+        "status": "예약",
+        "published": "2026-12-21 07:30 KST",
+        "url": "https://youtube.com/shorts/UVaF8uBzK4s"
+      },
       {
         "ep": "EP.13",
         "book": "에센셜리즘 (Essentialism)",
@@ -631,24 +651,6 @@
         "url": "https://youtube.com/shorts/VH0xdVWjlhY"
       },
       {
-        "ep": "EP.08",
-        "book": "변화하는 세계 질서",
-        "title": "500년 반복된 돈의 이동 신호 | 변화하는 세계 질서",
-        "views": 1,
-        "status": "예약",
-        "published": "2026-12-19 20:30 KST",
-        "url": "https://youtube.com/shorts/wcdg40MhdOM"
-      },
-      {
-        "ep": "EP.07",
-        "book": "칩 워 (Chip War)",
-        "title": "수출 최대인데 왜 빠질까? 반도체 병목의 비밀 | 칩 워",
-        "views": 2,
-        "status": "예약",
-        "published": "2026-12-19 07:30 KST",
-        "url": "https://youtube.com/shorts/j04xFazVdpY"
-      },
-      {
         "ep": "EP.10",
         "book": "총, 균, 쇠",
         "title": "30조가 옮겨간 곳, 노력이 아니라 지형 | 총, 균, 쇠",
@@ -658,10 +660,19 @@
         "url": "https://youtube.com/shorts/t2fQ3Pdr4YA"
       },
       {
+        "ep": "EP.07",
+        "book": "칩 워 (Chip War)",
+        "title": "수출 최대인데 왜 빠질까? 반도체 병목의 비밀 | 칩 워",
+        "views": 105,
+        "status": "공개",
+        "published": "2026-12-19",
+        "url": "https://youtube.com/shorts/j04xFazVdpY"
+      },
+      {
         "ep": "EP.06",
         "book": "내면 근력 · 인간력",
         "title": "멘탈이 센 게 아니라 회복 루틴이 빠르다 | 내면 근력 · 인간력 #독서 #쇼츠 #김독서",
-        "views": 48,
+        "views": 50,
         "status": "공개",
         "published": "2026-12-17",
         "url": "https://youtube.com/shorts/XK83V60hse8"
@@ -670,39 +681,48 @@
         "ep": "EP.01",
         "book": "제로 투 원",
         "title": "제로 투 원 (피터 틸) — 경쟁은 패자들이나 하는 것 | 김독서 EP.01 #제로투원 #피터틸 #책추천",
-        "views": 26,
+        "views": 28,
         "status": "공개",
         "published": "2026-12-17",
         "url": "https://youtube.com/shorts/H5el_UXXVVc"
       },
       {
+        "ep": "EP.04",
+        "book": "엔트로피",
+        "title": "열심히 할수록 망한다? | 엔트로피 (제레미 리프킨) · 김독서",
+        "views": 14,
+        "status": "공개",
+        "published": "2026-12-18",
+        "url": "https://www.youtube.com/shorts/l9iwlA9H8hE"
+      },
+      {
         "ep": "EP.03",
         "book": "기술공화국 선언",
         "title": "소프트웨어는 국가와 산업의 생존 무기다 | 기술공화국 선언 #독서 #쇼츠 #김독서",
-        "views": 9,
+        "views": 10,
         "status": "공개",
         "published": "2026-12-17",
         "url": "https://youtube.com/shorts/Th47fMx2VbI"
       },
       {
-        "ep": "EP.04",
-        "book": "엔트로피",
-        "title": "열심히 할수록 망한다? | 엔트로피 (제레미 리프킨) · 김독서",
-        "views": 8,
+        "ep": "EP.08",
+        "book": "변화하는 세계 질서",
+        "title": "500년 반복된 돈의 이동 신호 | 변화하는 세계 질서",
+        "views": 2,
         "status": "공개",
-        "published": "2026-12-18",
-        "url": "https://www.youtube.com/shorts/l9iwlA9H8hE"
+        "published": "2026-12-19",
+        "url": "https://youtube.com/shorts/wcdg40MhdOM"
       }
     ]
   },
   "rnd": {
-    "updated_at": "2026-12-19T05:55:00+09:00",
+    "updated_at": "2026-12-20T05:58:00+09:00",
     "source": "work/kimdokseo_rnd_log.md",
     "latest": [
-      "12/19 스튜디오 지표: EP.10〈총, 균, 쇠〉 117회(댓글 1)로 역대 최고 — 당일 시사 숫자(30조) + 0초 고대비 흑백 커버 + 27초 원형 루프 조합 검증",
-      "EP.06(48회, +14) · EP.01(26회, +7) 상승, EP.03(9회)·EP.04(8회)는 추상적 훅·33초+ 길이로 저조 · EP.04 공개 전환 후 질문 댓글 작성 완료",
-      "EP.11〈돈의 역사〉(12/20 07:30)·EP.12〈타이탄의 도구들〉(12/20 20:30): 25~26초 초밀도 + 시사 숫자(환율 1,353원·토허제 / K자형 경제 14h vs 2h) 0초 커버 적용"
+      "12/20 스튜디오 지표: 구독자 2명(+1) · EP.07〈칩 워〉가 12/19 07:30 공개 하루 만에 105회 돌파(EP.10 117회와 1·2위) — 07:30 오전 공개 + 시사 훅 + 0초 고대비 커버 재검증",
+      "EP.08〈변화하는 세계 질서〉(12/19 20:30 공개)는 2회로 저조 · EP.07·EP.08 모두 공개 후 질문형 댓글 작성 완료(한글 '한 가지' 표기 적용)",
+      "EP.14〈스틱!〉(12/21 07:30)·EP.15〈자본 없는 자본주의〉(12/21 20:30): atempo 1.20 + 한글 '한 가지' 고정 · 28~29초 초밀도 + 0초 숫자/반전 커버 적용 예약 완료"
     ],
-    "next_check": "오늘 07:30(EP.07)·20:30(EP.08) 공개 후 내일 새벽 조회수 비교 및 질문 댓글 작성 (공개 10편 이상 시 홈 탭 인기 Shorts·추천 채널 정비)"
+    "next_check": "오늘 07:30(EP.11)·08:45(EP.13)·20:30(EP.12) 공개 전환 후 질문 댓글 작성 + 공개 10편 달성 시 홈 탭 인기 Shorts·추천 채널 정비"
   }
 }
