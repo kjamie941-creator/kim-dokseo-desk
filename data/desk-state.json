@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T05:06:01+09:00",
+  "updatedAt": "2026-12-21T06:08:00+09:00",
   "books": [
     {
       "id": "zero-to-one",
@@ -665,174 +665,109 @@
     "hook": "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다."
   },
   "analytics": {
-    "updated_at": "2026-12-20T09:30:00+09:00",
-    "source": "YouTube Studio 인사이트 확인값 (2026-12-20 09:20)",
-    "channels": [
+    "updatedAt": "2026-12-21 06:08 KST",
+    "subscribers": 2,
+    "publicCount": 10,
+    "scheduledCount": 2,
+    "totalViews": 390,
+    "topVideos": [
       {
-        "id": "kim-dokseo",
-        "name": "김독서",
-        "handle": "@김독서7",
-        "subscribers": 2,
-        "videos": "7 공개 + 5 예약",
-        "status": "운영 중",
-        "note": "EP.10(117회)·EP.07(105회) · EP.11~13(12/20) · EP.14·15(12/21) 예약 완료"
-      },
-      {
-        "id": "kim-health",
-        "name": "김헬스",
-        "handle": "@김헬스7",
-        "subscribers": 3,
-        "videos": "-",
-        "status": "운영 중",
-        "note": "12/16 루틴 v7 (12/20 08:15) 공개 예약"
-      },
-      {
-        "id": "kim-golf",
-        "name": "김골프",
-        "handle": "@김골프7",
-        "subscribers": "-",
-        "videos": "59 비공개",
-        "status": "이관 완료",
-        "note": "인스타 릴스 59개 비공개 업로드 · 공개 전환 대기"
-      },
-      {
-        "id": "kim-art",
-        "name": "김미술",
-        "handle": "@김미술7",
-        "subscribers": 0,
-        "videos": "3 공개",
-        "status": "운영 중",
-        "note": "쇼츠 3편 게시 · 틱톡(@gm18188282) 이관 완료"
-      },
-      {
-        "id": "kim-music",
-        "name": "김음악",
-        "handle": "@김음악7",
-        "subscribers": 0,
-        "videos": "-",
-        "status": "세팅 완료",
-        "note": "프로필·배너 세팅 완료"
-      }
-    ],
-    "top_videos": [
-      {
-        "ep": "EP.15",
-        "book": "자본 없는 자본주의 (데스크: 자본의 미래)",
-        "title": "공장 0개 회사가 10배 비싼 이유 | 자본 없는 자본주의",
-        "views": 0,
-        "status": "예약",
-        "published": "2026-12-21 20:30 KST",
-        "url": "https://youtube.com/shorts/jl43OsXuYIo"
-      },
-      {
-        "ep": "EP.14",
-        "book": "스틱! (Made to Stick)",
-        "title": "100만 회 vs 3초 컷, 결정적 차이 | 스틱!",
-        "views": 0,
-        "status": "예약",
-        "published": "2026-12-21 07:30 KST",
-        "url": "https://youtube.com/shorts/UVaF8uBzK4s"
-      },
-      {
-        "ep": "EP.13",
-        "book": "에센셜리즘 (Essentialism)",
-        "title": "취업자 81%가 AI 썼는데 77%는 더 바빴다 | 에센셜리즘",
-        "views": 0,
-        "status": "공개",
-        "published": "2026-12-20 08:45 KST",
-        "url": "https://youtube.com/shorts/zpxCvVbZ_ak"
-      },
-      {
-        "ep": "EP.12",
-        "book": "타이탄의 도구들",
-        "title": "14시간 vs 2시간, 누가 더 벌까? | 타이탄의 도구들",
-        "views": 0,
-        "status": "예약",
-        "published": "2026-12-20 20:30 KST",
-        "url": "https://youtube.com/shorts/PqhndYWIRz8"
-      },
-      {
-        "ep": "EP.11",
-        "book": "돈의 역사",
-        "title": "환율 1,353원, 위기일까? 먼저 볼 순서 | 돈의 역사",
-        "views": 0,
-        "status": "공개",
-        "published": "2026-12-20 07:30 KST",
-        "url": "https://youtube.com/shorts/VH0xdVWjlhY"
+        "ep": "EP.07",
+        "title": "칩 워",
+        "views": 146,
+        "comments": 2
       },
       {
         "ep": "EP.10",
-        "book": "총, 균, 쇠",
-        "title": "30조가 옮겨간 곳, 노력이 아니라 지형 | 총, 균, 쇠",
-        "views": 126,
-        "status": "공개",
-        "published": "2026-12-18",
-        "url": "https://youtube.com/shorts/t2fQ3Pdr4YA"
-      },
-      {
-        "ep": "EP.07",
-        "book": "칩 워 (Chip War)",
-        "title": "수출 최대인데 왜 빠질까? 반도체 병목의 비밀 | 칩 워",
-        "views": 114,
-        "status": "공개",
-        "published": "2026-12-19",
-        "url": "https://youtube.com/shorts/j04xFazVdpY"
+        "title": "총, 균, 쇠",
+        "views": 120,
+        "comments": 2
       },
       {
         "ep": "EP.06",
-        "book": "내면 근력 · 인간력",
-        "title": "멘탈이 센 게 아니라 회복 루틴이 빠르다 | 내면 근력 · 인간력 #독서 #쇼츠 #김독서",
-        "views": 50,
-        "status": "공개",
-        "published": "2026-12-17",
-        "url": "https://youtube.com/shorts/XK83V60hse8"
+        "title": "내면 근력 · 인간력",
+        "views": 51,
+        "comments": 1
       },
       {
         "ep": "EP.01",
-        "book": "제로 투 원",
-        "title": "제로 투 원 (피터 틸) — 경쟁은 패자들이나 하는 것 | 김독서 EP.01 #제로투원 #피터틸 #책추천",
-        "views": 28,
-        "status": "공개",
-        "published": "2026-12-17",
-        "url": "https://youtube.com/shorts/H5el_UXXVVc"
+        "title": "제로 투 원",
+        "views": 32,
+        "comments": 0
       },
       {
         "ep": "EP.04",
-        "book": "엔트로피",
-        "title": "열심히 할수록 망한다? | 엔트로피 (제레미 리프킨) · 김독서",
-        "views": 14,
-        "status": "공개",
-        "published": "2026-12-18",
-        "url": "https://www.youtube.com/shorts/l9iwlA9H8hE"
+        "title": "엔트로피",
+        "views": 24,
+        "comments": 1
       },
       {
         "ep": "EP.03",
-        "book": "기술공화국 선언",
-        "title": "소프트웨어는 국가와 산업의 생존 무기다 | 기술공화국 선언 #독서 #쇼츠 #김독서",
-        "views": 10,
-        "status": "공개",
-        "published": "2026-12-17",
-        "url": "https://youtube.com/shorts/Th47fMx2VbI"
+        "title": "기술공화국 선언",
+        "views": 11,
+        "comments": 0
       },
       {
         "ep": "EP.08",
-        "book": "변화하는 세계 질서",
-        "title": "500년 반복된 돈의 이동 신호 | 변화하는 세계 질서",
+        "title": "변화하는 세계 질서",
+        "views": 3,
+        "comments": 1
+      },
+      {
+        "ep": "EP.12",
+        "title": "타이탄의 도구들",
         "views": 2,
-        "status": "공개",
-        "published": "2026-12-19",
-        "url": "https://youtube.com/shorts/wcdg40MhdOM"
+        "comments": 1
+      },
+      {
+        "ep": "EP.11",
+        "title": "돈의 역사",
+        "views": 1,
+        "comments": 1
+      },
+      {
+        "ep": "EP.13",
+        "title": "에센셜리즘",
+        "views": 1,
+        "comments": 1
+      }
+    ],
+    "scheduled": [
+      {
+        "ep": "EP.14",
+        "title": "스틱!",
+        "publishAt": "2026-12-21 07:30 KST",
+        "url": "https://youtube.com/shorts/UVaF8uBzK4s"
+      },
+      {
+        "ep": "EP.15",
+        "title": "자본 없는 자본주의",
+        "publishAt": "2026-12-21 20:30 KST",
+        "url": "https://youtube.com/shorts/jl43OsXuYIo"
+      }
+    ],
+    "readyToUpload": [
+      {
+        "ep": "EP.16",
+        "title": "도시의 승리",
+        "targetAt": "2026-12-22 07:30 KST",
+        "note": "제작·검증 완료, YouTube 일일 업로드 한도 해제로 12-22 06:05 재예약"
+      },
+      {
+        "ep": "EP.17",
+        "title": "블랙 스완",
+        "targetAt": "2026-12-22 20:30 KST",
+        "note": "제작·검증 완료, YouTube 일일 업로드 한도 해제로 12-22 06:25 재예약"
       }
     ]
   },
   "rnd": {
-    "updated_at": "2026-12-20T09:32:00+09:00",
-    "source": "work/kimdokseo_rnd_log.md",
-    "latest": [
-      "09:20 인사이트 점검: 28일 기준 계속 시청함 24.2% / 스와이프 이탈 75.8%(유효 조회 85회/325회) · 실시간 EP.10(126)·EP.07(114) · 오늘 공개 EP.11·13은 초기 0회",
-      "09:30 Mk 지침 4종 확정 반영: ① 검색 키워드 타임스탬프 필수 ② 당일 최신 정보 반영 ③ 고조회 영상(EP.10·07·06)→저조회 영상(EP.08·03·04·11·13) 설명란·댓글·관련동영상·카드/최종화면 연결 ④ 쇼츠에 일반영상(미게시 시 저조회 쇼츠) 관련동영상 링크",
-      "채널 표준(work/channel_viral_standard.md) 및 매일 05:30 자동 송출 지침(action.md) 갱신 + 기존 영상 일괄 적용 착수"
-    ],
-    "next_check": "오늘 20:30(EP.12) 공개 후 타임스탬프·교차 링크 유입 및 초기 이탈률 변화 확인"
+    "date": "2026-12-21",
+    "summary": "홈 탭 정비(인기 동영상·추천 채널 @김헬스7) 완료. EP.16(도시의 승리)·EP.17(블랙 스완) 0초 정지 커버 제거+즉시 모션/음성 실험본 제작·검증 완료(YouTube 일일 업로드 한도로 12-22 06:05/06:25 재업로드 예약).",
+    "highlights": [
+      "EP.07 〈칩 워〉 146회(+37) · EP.10 〈총, 균, 쇠〉 120회(+3) · EP.04 〈엔트로피〉 24회(+10) 상승",
+      "EP.16·EP.17 0초 정지 커버 제거 실험(0.00초 줌/팬 + 내레이션 즉시 시작, atempo 1.20, 한 가지 표기) 완료",
+      "YouTube 일일 업로드 한도 도달(미인증 채널) → 고급 기능 영상 인증 또는 24시간 대기 후 12-22 06:05/06:25 자동 재시도"
+    ]
   }
 }
