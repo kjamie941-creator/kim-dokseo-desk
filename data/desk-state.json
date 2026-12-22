@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T05:10:00+09:00",
+  "updatedAt": "2026-12-23T06:42:00+09:00",
   "books": [
     {
       "id": "zero-to-one",
@@ -875,7 +875,9 @@
     "rec-20261218-04": "done",
     "rec-20261219-09": "done",
     "rec-20261218-05": "done",
-    "rec-20261219-01": "done"
+    "rec-20261219-01": "done",
+    "rec-20261219-02": "done",
+    "rec-20261219-03": "done"
   },
   "selectedBook": {
     "id": "entropy",
@@ -885,10 +887,10 @@
     "hook": "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다."
   },
   "analytics": {
-    "updatedAt": "2026-12-22 05:52 KST",
+    "updatedAt": "2026-12-23 06:42 KST",
     "subscribers": 2,
     "publicCount": 12,
-    "scheduledCount": 2,
+    "scheduledCount": 4,
     "totalViews": 431,
     "topVideos": [
       {
@@ -976,22 +978,21 @@
         "title": "앵무새 죽이기",
         "publishAt": "2026-12-23 (예약됨)",
         "url": ""
-      }
-    ],
-    "readyToUpload": [
+      },
       {
         "ep": "EP.16",
-        "title": "도시의 승리 (밝은 미장센)",
-        "targetAt": "2026-12-24 07:30 KST",
-        "note": "밝은 미장센·책 베이스 제작·검수 완료(26.7초), YouTube 일일 한도로 12-23 재업로드 대기"
+        "title": "도시의 승리",
+        "publishAt": "2026-12-24 07:30 KST",
+        "url": "https://youtube.com/shorts/cadX4TXsdoY"
       },
       {
         "ep": "EP.17",
-        "title": "블랙 스완 (밝은 미장센)",
-        "targetAt": "2026-12-24 20:30 KST",
-        "note": "밝은 미장센·책 베이스 제작·검수 완료(27.5초), YouTube 일일 한도로 12-23 재업로드 대기"
+        "title": "블랙 스완",
+        "publishAt": "2026-12-24 20:30 KST",
+        "url": "https://youtube.com/shorts/6aJTcRa5xpQ"
       }
-    ]
+    ],
+    "readyToUpload": []
   },
   "rnd": {
     "date": "2026-12-22",
