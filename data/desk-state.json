@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26T05:17:00+09:00",
+ "updatedAt": "2026-12-26T06:20:00+09:00",
  "books": [
   {
    "id": "zero-to-one",
@@ -1213,7 +1213,9 @@
   "rec-20261219-08": "done",
   "rec-20261224-01": "done",
   "rec-20261225-01": "done",
-  "rec-20261225-02": "done"
+  "rec-20261225-02": "done",
+  "rec-20261226-01": "done",
+  "rec-20261226-02": "done"
  },
  "selectedBook": {
   "id": "entropy",
@@ -1223,57 +1225,57 @@
   "hook": "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다."
  },
  "analytics": {
-  "updatedAt": "2026-12-25 06:15 KST",
-  "subscribers": 2,
-  "publicCount": 6,
+  "updatedAt": "2026-12-26 06:00 KST",
+  "subscribers": 3,
+  "publicCount": 8,
   "scheduledCount": 6,
   "privateCount": 10,
-  "totalViews": 537,
+  "totalViews": 598,
   "topVideos": [
    {
     "ep": "EP.07",
     "title": "칩 워",
-    "views": 148,
+    "views": 147,
     "comments": 2,
-    "note": "공개 · 평균 조회율 80.1%"
+    "note": "공개"
    },
    {
     "ep": "EP.10",
     "title": "총, 균, 쇠",
-    "views": 119,
+    "views": 118,
     "comments": 2,
     "note": "공개"
    },
    {
     "ep": "EP.16",
     "title": "도시의 승리",
-    "views": 91,
+    "views": 93,
     "comments": 1,
-    "note": "공개(12-24) · 계속 시청함 32.3%"
+    "note": "공개(12-24) · 48시간 94회 · 계속 시청함 31.6%"
    }
   ],
   "public": [
    {
     "ep": "EP.07",
     "title": "칩 워",
-    "views": 148,
+    "views": 147,
     "comments": 2,
     "url": "https://youtube.com/shorts/j04xFazVdpY"
    },
    {
     "ep": "EP.10",
     "title": "총, 균, 쇠",
-    "views": 119,
+    "views": 118,
     "comments": 2,
     "url": "https://youtube.com/shorts/t2fQ3Pdr4YA"
    },
    {
     "ep": "EP.16",
     "title": "도시의 승리",
-    "views": 91,
+    "views": 93,
     "comments": 1,
     "url": "https://youtube.com/shorts/cadX4TXsdoY",
-    "note": "12-24 07:30 공개 · 계속 시청함 32.3%"
+    "note": "12-24 07:30 공개 · 계속 시청함 31.6% / 이탈 68.4% (48h)"
    },
    {
     "ep": "EP.01",
@@ -1283,34 +1285,37 @@
     "url": "https://youtube.com/shorts/H5el_UXXVVc"
    },
    {
+    "ep": "EP.19",
+    "title": "더 커밍 웨이브",
+    "views": 47,
+    "comments": 1,
+    "url": "https://youtube.com/shorts/yeOCrL6Zopw",
+    "note": "12-25 20:30 공개 · 9.5h 47회 · 계속 시청함 20.8% · 좋아요 1 · 구독자 +1"
+   },
+   {
     "ep": "EP.17",
     "title": "블랙 스완",
-    "views": 27,
+    "views": 31,
     "comments": 1,
-    "url": "https://youtube.com/shorts/6aJTcRa5xpQ",
-    "note": "12-24 20:30 공개 · 계속 시청함 28.0%"
+    "url": "https://youtube.com/shorts/6aJTcRa5xpQ"
+   },
+   {
+    "ep": "EP.18",
+    "title": "슈독",
+    "views": 29,
+    "comments": 1,
+    "url": "https://youtube.com/shorts/suVLFL34qtE",
+    "note": "12-25 07:30 공개 · 22.5h 29회 · 계속 시청함 24.1%"
    },
    {
     "ep": "외부",
     "title": "앵무새 죽이기",
-    "views": 5,
+    "views": 6,
     "comments": 1,
     "url": "https://youtube.com/shorts/qPSmH9wRcKw"
    }
   ],
   "scheduled": [
-   {
-    "ep": "EP.18",
-    "title": "슈독",
-    "publishAt": "2026-12-25 07:30 KST",
-    "url": "https://youtube.com/shorts/suVLFL34qtE"
-   },
-   {
-    "ep": "EP.19",
-    "title": "더 커밍 웨이브",
-    "publishAt": "2026-12-25 20:30 KST",
-    "url": "https://youtube.com/shorts/yeOCrL6Zopw"
-   },
    {
     "ep": "EP.20",
     "title": "컨테이저스",
@@ -1334,6 +1339,18 @@
     "title": "AI 네이티브",
     "publishAt": "2026-12-27 20:30 KST",
     "url": "https://youtube.com/shorts/I7YtPP43xwg"
+   },
+   {
+    "ep": "EP.24",
+    "title": "광물은 어떻게 무기가 되는가",
+    "publishAt": "2026-12-28 07:30 KST",
+    "url": "https://youtube.com/shorts/weLnfHVDJso"
+   },
+   {
+    "ep": "EP.25",
+    "title": "다카이치 총리 돌풍의 비밀",
+    "publishAt": "2026-12-28 20:30 KST",
+    "url": "https://youtube.com/shorts/oB06GwQJfAk"
    }
   ],
   "readyToUpload": [],
@@ -1390,28 +1407,40 @@
    }
   ],
   "engagement": {
-   "retainedPct": 27.7,
-   "swipedPct": 72.3
+   "retainedPct": 27.4,
+   "swipedPct": 72.6
   },
   "traffic": {
-   "shortsFeedPct": 79.7,
-   "youtubeSearchPct": 12.5,
+   "shortsFeedPct": 81.9,
+   "youtubeSearchPct": 11.9,
+   "otherFeaturesPct": 2.0,
+   "directPct": 1.8,
    "channelPagePct": 1.5
   },
-  "note": "2026-12-25 06:15 KST: EP.22 차이나 룰·EP.23 AI 네이티브 06:27·06:33 KST 예약(12-27 07:30·20:30, G5RmplPwdl0·I7YtPP43xwg). EP.16·17 공개 전환(91·27회, 계속 시청함 32.3%·28.0%) → 질문 댓글 게시. EP.20·21·22·23 영어 자막 게시 완료. 한도 배너 없음."
+  "stats28d": {
+   "views": 598,
+   "engagedViews": 171,
+   "likes": 2,
+   "subscribersGained": 2,
+   "watchHours": 1.4,
+   "monthlyViewers": 135,
+   "views48h": 216
+  },
+  "note": "2026-12-26 06:00 KST: EP.24 광물은 어떻게 무기가 되는가·EP.25 다카이치 총리 돌풍의 비밀을 06:00·06:05 KST 업로드 → 12-28 07:30·20:30 예약(weLnfHVDJso·oB06GwQJfAk). 공개 전환된 EP.18·EP.19(29·47회)에 질문 댓글 게시(댓글 0→1). EP.24·25 영어 자막 게시 완료. 한도 배너 없음. 구독자 3명."
  },
  "rnd": {
-  "date": "2026-12-25",
-  "summary": "EP.22 《차이나 룰》·EP.23 《AI 네이티브》 밝은 미장센·책 베이스 제작(27.700초·26.600초) 후 06:27·06:33 KST 예약 업로드 성공(일일 한도 배너 없음) → 12-27 07:30·20:30 KST 예약(G5RmplPwdl0·I7YtPP43xwg). 공개 전환된 EP.16·EP.17에 질문 댓글 게시(댓글 0→1). EP.20·EP.21·EP.22·EP.23 영어 자막 게시 완료(12-24 미완분 해소).",
+  "date": "2026-12-26",
+  "summary": "EP.24 《광물은 어떻게 무기가 되는가》·EP.25 《다카이치 총리 돌풍의 비밀》 밝은 미장센·책 베이스 제작(26.100초·27.467초) 후 06:00·06:05 KST 예약 업로드 성공(일일 한도 배너 없음) → 12-28 07:30·20:30 KST 예약(weLnfHVDJso·oB06GwQJfAk). 공개 전환된 EP.18·EP.19에 질문 댓글 게시(댓글 0→1). EP.24·EP.25 영어 자막 게시 완료.",
   "highlights": [
-   "구독자 2명 · 공개 6편(EP.07 칩 워 148 · EP.10 총, 균, 쇠 119 · EP.16 도시의 승리 91 · EP.01 제로 투 원 52 · EP.17 블랙 스완 27 · 앵무새 죽이기 5) · 예약 6편(EP.18·19 12-25, EP.20·21 12-26, EP.22·23 12-27) · 비공개 10편",
-   "새 톤 첫 공개 EP.16: 91회 · 계속 시청함 32.3% / 이탈 67.7% (28일 평균 27.7% 대비 +4.9%p) · EP.17: 27회 · 계속 시청함 28.0%",
-   "28일 조회수 537 · 유효 조회수 161 · 좋아요 2 · Shorts 피드 79.7% · YouTube 검색 12.5%"
+   "구독자 3명(+1) · 공개 8편(EP.07 칩 워 147 · EP.10 총, 균, 쇠 118 · EP.16 도시의 승리 93 · EP.01 제로 투 원 52 · EP.19 더 커밍 웨이브 47 · EP.17 블랙 스완 31 · EP.18 슈독 29 · 앵무새 죽이기 6) · 예약 6편(EP.20·21 12-26, EP.22·23 12-27, EP.24·25 12-28) · 비공개 10편(총 24편)",
+   "EP.19(12-25 20:30 공개, 9.5h): 47회 · 계속 시청함 20.8% / 이탈 79.2% · 좋아요 1 · 구독자 +1 — 전날 같은 시간대 EP.17(27회)보다 빠름. EP.18(12-25 07:30, 22.5h): 29회 · 계속 시청함 24.1%. EP.16 48h: 94회 · 계속 시청함 31.6%(새 톤 최고)",
+   "28일 조회수 598 · 유효 조회수 171 · 좋아요 2 · 시청 시간 1.4h · 계속 시청함 27.4%/이탈 72.6% · Shorts 피드 81.9% · YouTube 검색 11.9% · 48시간 조회수 216"
   ],
   "experiments": [
-   "0초 텍스트 밀도 축소 유지 + 커버 폰트 자동 맞춤(851px·845px/864px): 책 제목 배지+질문 카피+현상 숫자 1줄, 둘째 줄 0.45초 페이드인",
-   "제목 첫 15자에 실제 검색어·숫자 선점: '희토류 91% 중국, 90%가 가격을 쥔다 | 차이나 룰' / 'AI 도입 80%인데 이익 37%, 왜? | AI 네이티브'",
-   "교차 링크에 새 공개 EP.16 추가(EP.07·EP.10·EP.16) · 원형 루프 · atempo 1.20 · BGM -19.8/-19.5dB 덕킹"
+   "12.25 확정 뉴스 숫자·기업명을 제목 앞 15자에: '정련 90% 중국이 병목이다 | 광물은 어떻게 무기가 되는가' / '예산 151조·방위 48%↑ | 다카이치 총리 돌풍의 비밀'",
+   "0초 텍스트 밀도 축소 유지(책 제목 배지+질문 카피+현상 숫자 1줄, 둘째 줄 0.45초 페이드인) · 책 베이스 4막 · 원형 루프",
+   "교차 링크에 새 공개 EP.19(47회) 추가(EP.07·EP.10·EP.16·EP.19) · atempo 1.20 · BGM -19.8/-20.8dB 덕킹",
+   "트래픽 순환 점검: 공개 상위 EP.07·EP.10·EP.16 설명란이 비공개 전환된 EP.11·EP.03·EP.13·EP.08·EP.12를 아직 가리킴 — 다음 실행에서 구영상 설명란 갱신 필요"
   ]
  }
 }
