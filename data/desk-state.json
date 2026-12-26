@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-27T05:12:00+09:00",
+ "updatedAt": "2026-12-27T06:02:00+09:00",
  "books": [
   {
    "id": "zero-to-one",
@@ -1335,47 +1335,61 @@
   "hook": "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다."
  },
  "analytics": {
-  "updatedAt": "2026-12-26 06:00 KST",
+  "updatedAt": "2026-12-27 05:58 KST",
   "subscribers": 3,
-  "publicCount": 8,
-  "scheduledCount": 6,
+  "publicCount": 10,
+  "scheduledCount": 4,
   "privateCount": 10,
-  "totalViews": 598,
+  "totalViews": 871,
   "topVideos": [
+   {
+    "ep": "EP.21",
+    "title": "전기 전쟁",
+    "views": 299,
+    "likes": 3,
+    "comments": 0,
+    "note": "공개(12-26 20:30) · 9.5h 299회 · 역대 최고 · 좋아요 3"
+   },
    {
     "ep": "EP.07",
     "title": "칩 워",
     "views": 147,
+    "likes": 1,
     "comments": 2,
     "note": "공개"
    },
    {
     "ep": "EP.10",
     "title": "총, 균, 쇠",
-    "views": 118,
+    "views": 119,
+    "likes": 0,
     "comments": 2,
     "note": "공개"
-   },
-   {
-    "ep": "EP.16",
-    "title": "도시의 승리",
-    "views": 93,
-    "comments": 1,
-    "note": "공개(12-24) · 48시간 94회 · 계속 시청함 31.6%"
    }
   ],
   "public": [
    {
+    "ep": "EP.21",
+    "title": "전기 전쟁",
+    "views": 299,
+    "likes": 3,
+    "comments": 0,
+    "url": "https://youtube.com/shorts/OV6MrOlGhIk",
+    "note": "12-26 20:30 공개 · 05:58 기준 약 9.5h · 좋아요 3"
+   },
+   {
     "ep": "EP.07",
     "title": "칩 워",
     "views": 147,
+    "likes": 1,
     "comments": 2,
     "url": "https://youtube.com/shorts/j04xFazVdpY"
    },
    {
     "ep": "EP.10",
     "title": "총, 균, 쇠",
-    "views": 118,
+    "views": 119,
+    "likes": 0,
     "comments": 2,
     "url": "https://youtube.com/shorts/t2fQ3Pdr4YA"
    },
@@ -1383,29 +1397,33 @@
     "ep": "EP.16",
     "title": "도시의 승리",
     "views": 93,
+    "likes": 0,
     "comments": 1,
     "url": "https://youtube.com/shorts/cadX4TXsdoY",
-    "note": "12-24 07:30 공개 · 계속 시청함 31.6% / 이탈 68.4% (48h)"
-   },
-   {
-    "ep": "EP.01",
-    "title": "제로 투 원",
-    "views": 52,
-    "comments": 1,
-    "url": "https://youtube.com/shorts/H5el_UXXVVc"
+    "note": "12-24 07:30 공개"
    },
    {
     "ep": "EP.19",
     "title": "더 커밍 웨이브",
-    "views": 47,
+    "views": 68,
+    "likes": 1,
     "comments": 1,
     "url": "https://youtube.com/shorts/yeOCrL6Zopw",
-    "note": "12-25 20:30 공개 · 9.5h 47회 · 계속 시청함 20.8% · 좋아요 1 · 구독자 +1"
+    "note": "12-25 20:30 공개"
+   },
+   {
+    "ep": "EP.01",
+    "title": "제로 투 원",
+    "views": 55,
+    "likes": 1,
+    "comments": 1,
+    "url": "https://youtube.com/shorts/H5el_UXXVVc"
    },
    {
     "ep": "EP.17",
     "title": "블랙 스완",
-    "views": 31,
+    "views": 36,
+    "likes": 0,
     "comments": 1,
     "url": "https://youtube.com/shorts/6aJTcRa5xpQ"
    },
@@ -1413,31 +1431,29 @@
     "ep": "EP.18",
     "title": "슈독",
     "views": 29,
+    "likes": 0,
     "comments": 1,
-    "url": "https://youtube.com/shorts/suVLFL34qtE",
-    "note": "12-25 07:30 공개 · 22.5h 29회 · 계속 시청함 24.1%"
+    "url": "https://youtube.com/shorts/suVLFL34qtE"
    },
    {
     "ep": "외부",
     "title": "앵무새 죽이기",
-    "views": 6,
+    "views": 16,
+    "likes": 0,
     "comments": 1,
     "url": "https://youtube.com/shorts/qPSmH9wRcKw"
-   }
-  ],
-  "scheduled": [
+   },
    {
     "ep": "EP.20",
     "title": "컨테이저스",
-    "publishAt": "2026-12-26 07:30 KST",
-    "url": "https://youtube.com/shorts/q5c-VC7LhZs"
-   },
-   {
-    "ep": "EP.21",
-    "title": "전기 전쟁",
-    "publishAt": "2026-12-26 20:30 KST",
-    "url": "https://youtube.com/shorts/OV6MrOlGhIk"
-   },
+    "views": 9,
+    "likes": 0,
+    "comments": 0,
+    "url": "https://youtube.com/shorts/q5c-VC7LhZs",
+    "note": "12-26 07:30 공개 · 05:58 기준 약 22.5h · 질문 댓글 미게시"
+   }
+  ],
+  "scheduled": [
    {
     "ep": "EP.22",
     "title": "차이나 룰",
@@ -1463,7 +1479,28 @@
     "url": "https://youtube.com/shorts/oB06GwQJfAk"
    }
   ],
-  "readyToUpload": [],
+  "readyToUpload": [
+   {
+    "ep": "EP.26",
+    "title": "피지컬 AI 메가 트렌드 (밝은 미장센)",
+    "bookId": "rec-20261227-01",
+    "targetAt": "2026-12-29 07:30 KST",
+    "durationSec": 27.867,
+    "sizeBytes": 9721766,
+    "titleText": "97% 중국, 29일 뇌를 잠근다 | 피지컬 AI 메가 트렌드",
+    "note": "제작·검수 완료. 12-27 05:48·05:50 브라우저 ERR_TUNNEL_CONNECTION_FAILED로 업로드 미완 — 재시도 대기 (deliverables/kimdokseo_ep26_physicalai/)"
+   },
+   {
+    "ep": "EP.27",
+    "title": "슈퍼 모멘텀 (밝은 미장센)",
+    "bookId": "rec-20261227-02",
+    "targetAt": "2026-12-29 20:30 KST",
+    "durationSec": 27.433,
+    "sizeBytes": 10585748,
+    "titleText": "HBM 45%→32%, 1위가 뒤집힌다 | 슈퍼 모멘텀",
+    "note": "제작·검수 완료. 브라우저 터널 장애로 업로드 미완 — 재시도 대기 (deliverables/kimdokseo_ep27_supermomentum/)"
+   }
+  ],
   "private": [
    {
     "ep": "외부",
@@ -1536,21 +1573,22 @@
    "monthlyViewers": 135,
    "views48h": 216
   },
-  "note": "2026-12-26 06:00 KST: EP.24 광물은 어떻게 무기가 되는가·EP.25 다카이치 총리 돌풍의 비밀을 06:00·06:05 KST 업로드 → 12-28 07:30·20:30 예약(weLnfHVDJso·oB06GwQJfAk). 공개 전환된 EP.18·EP.19(29·47회)에 질문 댓글 게시(댓글 0→1). EP.24·25 영어 자막 게시 완료. 한도 배너 없음. 구독자 3명."
+  "note": "2026-12-27 05:58 KST: Studio 접속 불가(브라우저 ERR_TUNNEL_CONNECTION_FAILED, 05:48·05:50). 공개 10편 조회수·좋아요는 유튜브 공개 페이지 HTML 실측(합산 871회). EP.21 전기 전쟁 299회·좋아요 3(9.5h) 역대 최고, EP.20 컨테이저스 9회. EP.26·EP.27 로컬 제작·검수 완료 → readyToUpload(12-29 07:30·20:30 목표), kd_status는 done으로 바꾸지 않음. engagement·traffic·stats28d는 12-26 Studio 값 유지."
  },
  "rnd": {
-  "date": "2026-12-26",
-  "summary": "EP.24 《광물은 어떻게 무기가 되는가》·EP.25 《다카이치 총리 돌풍의 비밀》 밝은 미장센·책 베이스 제작(26.100초·27.467초) 후 06:00·06:05 KST 예약 업로드 성공(일일 한도 배너 없음) → 12-28 07:30·20:30 KST 예약(weLnfHVDJso·oB06GwQJfAk). 공개 전환된 EP.18·EP.19에 질문 댓글 게시(댓글 0→1). EP.24·EP.25 영어 자막 게시 완료.",
+  "date": "2026-12-27",
+  "summary": "EP.26 《피지컬 AI 메가 트렌드》·EP.27 《슈퍼 모멘텀》 밝은 미장센·책 베이스 제작·검수 완료(27.867초·27.433초). 05:48·05:50 브라우저 ERR_TUNNEL_CONNECTION_FAILED로 YouTube Studio 예약 업로드·EP.20·21 댓글·상위 영상 설명란 점검은 못 해 ready_to_upload로 남김(kd_status는 done 아님). 공개 페이지 HTML 실측: EP.21 《전기 전쟁》 299회·좋아요 3(12-26 20:30 공개, 9.5h) 역대 최고, EP.20 《컨테이저스》 9회, 공개 10편 합산 871회.",
   "highlights": [
-   "구독자 3명(+1) · 공개 8편(EP.07 칩 워 147 · EP.10 총, 균, 쇠 118 · EP.16 도시의 승리 93 · EP.01 제로 투 원 52 · EP.19 더 커밍 웨이브 47 · EP.17 블랙 스완 31 · EP.18 슈독 29 · 앵무새 죽이기 6) · 예약 6편(EP.20·21 12-26, EP.22·23 12-27, EP.24·25 12-28) · 비공개 10편(총 24편)",
-   "EP.19(12-25 20:30 공개, 9.5h): 47회 · 계속 시청함 20.8% / 이탈 79.2% · 좋아요 1 · 구독자 +1 — 전날 같은 시간대 EP.17(27회)보다 빠름. EP.18(12-25 07:30, 22.5h): 29회 · 계속 시청함 24.1%. EP.16 48h: 94회 · 계속 시청함 31.6%(새 톤 최고)",
-   "28일 조회수 598 · 유효 조회수 171 · 좋아요 2 · 시청 시간 1.4h · 계속 시청함 27.4%/이탈 72.6% · Shorts 피드 81.9% · YouTube 검색 11.9% · 48시간 조회수 216"
+   "공개 10편(05:58 공개 페이지 실측): EP.21 전기 전쟁 299·♥3 · EP.07 칩 워 147·♥1 · EP.10 총, 균, 쇠 119 · EP.16 도시의 승리 93 · EP.19 더 커밍 웨이브 68·♥1 · EP.01 제로 투 원 55·♥1 · EP.17 블랙 스완 36 · EP.18 슈독 29 · 앵무새 죽이기 16 · EP.20 컨테이저스 9(22.5h)",
+   "예약 4편(EP.22·23 12-27 07:30·20:30, EP.24·25 12-28 07:30·20:30) · 비공개 10편 · 구독자 3명(12-26 Studio 기준, 오늘 미확인) · 공개 합산 871회",
+   "EP.21 《전기 전쟁》 299회·좋아요 3 — 기존 최고 EP.07(147)의 두 배. 'PJM 16GW 부족, 칩보다 전기가 먼저' 숫자+반전 카피·20:30 공개·직전 시의성. 반대로 EP.20 《컨테이저스》('조회수 2천→141만')는 9회로 부진 — 메타 카피보다 당일 체감 숫자가 강했다",
+   "오늘 실험: ① 당일 확정 숫자·기업명을 제목 앞 15자에('97% 중국, 29일 뇌를 잠근다 | 피지컬 AI 메가 트렌드' 34자 / 'HBM 45%→32%, 1위가 뒤집힌다 | 슈퍼 모멘텀' 30자) ② 0초 텍스트 밀도 축소 유지 + 책 베이스 4막 + 원형 루프 · atempo 1.20 · BGM -19.6/-20.8dB 덕킹"
   ],
   "experiments": [
-   "12.25 확정 뉴스 숫자·기업명을 제목 앞 15자에: '정련 90% 중국이 병목이다 | 광물은 어떻게 무기가 되는가' / '예산 151조·방위 48%↑ | 다카이치 총리 돌풍의 비밀'",
+   "당일 확정 뉴스 숫자·기업명을 제목 앞 15자에: '97% 중국, 29일 뇌를 잠근다 | 피지컬 AI 메가 트렌드' / 'HBM 45%→32%, 1위가 뒤집힌다 | 슈퍼 모멘텀'",
    "0초 텍스트 밀도 축소 유지(책 제목 배지+질문 카피+현상 숫자 1줄, 둘째 줄 0.45초 페이드인) · 책 베이스 4막 · 원형 루프",
-   "교차 링크에 새 공개 EP.19(47회) 추가(EP.07·EP.10·EP.16·EP.19) · atempo 1.20 · BGM -19.8/-20.8dB 덕킹",
-   "트래픽 순환 점검: 공개 상위 EP.07·EP.10·EP.16 설명란이 비공개 전환된 EP.11·EP.03·EP.13·EP.08·EP.12를 아직 가리킴 — 다음 실행에서 구영상 설명란 갱신 필요"
+   "교차 링크 EP.07·EP.10·EP.16·EP.19 · atempo 1.20 · BGM -19.6/-20.8dB 덕킹",
+   "미완(다음 실행): EP.26·27 예약 업로드+영문 자막+질문 댓글, EP.20·21 질문 댓글, EP.07·EP.10·EP.16 설명란의 비공개 영상 링크 정비"
   ]
  }
 }
