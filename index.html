@@ -641,7 +641,7 @@
       <span class="mast-handle">@김독서7</span>
     </div>
     <h1>김독서 매일 연재 보드</h1>
-    <p class="mast-sub">내가 읽은 책과 관심 책의 핵심 요약·한 줄 메시지를 모아 매일 1편씩 쇼츠로 내보내는 서재입니다.</p>
+    <p class="mast-sub">내가 읽은 책과 관심 책의 핵심 요약·한 줄 메시지를 모아 매일 1편씩 쇼츠로 내보내는 서재입니다. 최신 추천 도서가 맨 위에 최신순으로 표시됩니다.</p>
     <p class="sync-line" id="sync-note">데이터 불러오는 중…</p>
   </header>
 
@@ -1063,8 +1063,29 @@ function baseBooks() {
   return DEFAULT_BOOKS;
 }
 
+// 화면 표시용 최신순 정렬 (저장 데이터의 순서는 건드리지 않음)
+// ① 일일 추천(rec-YYYYMMDD-NN): 최신 추천일 먼저, 같은 추천일 안에서는 원래 배열 순서 유지
+// ② 기본 책(books): 원래 순서 유지
+// ③ 직접 추가한 책(custom-*): 원래 순서 유지
+function dailyRecDate(b) {
+  const m = /^rec-(\d{8})-\d+$/.exec(String((b && b.id) || ""));
+  return m ? m[1] : "";
+}
+
+function isCustomBook(b) {
+  const id = String((b && b.id) || "");
+  return id.indexOf("custom-") === 0 || !!(b && b.sourceLabel === "직접 추가");
+}
+
+function sortBooksByNewest(list) {
+  return list
+    .map((b, i) => ({ b: b, i: i, d: dailyRecDate(b), g: dailyRecDate(b) ? 0 : (isCustomBook(b) ? 2 : 1) }))
+    .sort((x, y) => (x.g - y.g) || (x.g === 0 && x.d !== y.d ? (x.d < y.d ? 1 : -1) : (x.i - y.i)))
+    .map(o => o.b);
+}
+
 function allBooks() {
-  // 순서: 로컬 직접 추가 → 원격 직접 추가 → 원격 일일 추천 → 로컬 일일 추천 → 기본 18권
+  // 수집 순서: 로컬 직접 추가 → 원격 직접 추가 → 원격 일일 추천 → 로컬 일일 추천 → 기본 18권 (표시 순서는 render에서 sortBooksByNewest 적용)
   const lists = [
     ...getCustomBooks(),
     ...((remoteState && remoteState.customBooks) || []),
@@ -1290,7 +1311,7 @@ function render() {
 
   const grid = document.getElementById("book-grid");
   grid.innerHTML = "";
-  filtered.forEach(b => {
+  sortBooksByNewest(filtered).forEach(b => {
     const st = getStatus(b.id);
     const isSel = sel && sel.id === b.id;
     const card = document.createElement("article");
