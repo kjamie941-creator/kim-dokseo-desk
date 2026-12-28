@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T05:07:36+09:00",
+  "updatedAt": "2026-12-29T06:16:48+09:00",
   "books": [
     {
       "id": "zero-to-one",
@@ -1547,7 +1547,9 @@
     "rec-20261226-01": "done",
     "rec-20261226-02": "done",
     "rec-20261228-01": "done",
-    "rec-20261228-02": "done"
+    "rec-20261228-02": "done",
+    "rec-20261229-08": "done",
+    "rec-20261229-09": "done"
   },
   "selectedBook": {
     "id": "entropy",
@@ -1557,12 +1559,16 @@
     "hook": "세상의 모든 질서는 에너지를 쓸수록 무질서해진다. 결국 '효율'이 답이다."
   },
   "analytics": {
-    "updatedAt": "2026-12-28 05:58 KST",
+    "updatedAt": "2026-12-29 06:14 KST",
     "subscribers": 2,
-    "publicCount": 13,
+    "publicCount": 15,
     "scheduledCount": 4,
     "privateCount": 10,
-    "totalViews": 1441,
+    "totalViews": 1611,
+    "last28d": {
+      "views": "1.6천",
+      "watchTimeH": 4.7
+    },
     "topVideos": [
       {
         "ep": "EP.21",
@@ -1570,15 +1576,15 @@
         "views": 446,
         "likes": 3,
         "comments": 1,
-        "note": "공개(12-26 20:30) · 48h 446회 · 계속 시청함 30.3% · 질문 댓글 게시(12-28)"
+        "note": "12-26 20:30 공개 · 48h 인기 104 · ♥3"
       },
       {
         "ep": "EP.22",
         "title": "차이나 룰",
-        "views": 384,
+        "views": 401,
         "likes": 2,
         "comments": 1,
-        "note": "공개(12-27 07:30) · 22h 384회 · 계속 시청함 39.7% 역대 최고 · 질문 댓글 게시(12-28)"
+        "note": "12-27 07:30 공개 · 48h 인기 407 · 계속 시청함 39.7%(역대 최고)"
       },
       {
         "ep": "EP.07",
@@ -1596,17 +1602,15 @@
         "views": 446,
         "likes": 3,
         "comments": 1,
-        "url": "https://youtube.com/shorts/OV6MrOlGhIk",
-        "note": "12-26 20:30 공개 · 계속 시청함 30.3% · 순 시청자 131 · Shorts 피드 97% · ♥3"
+        "url": "https://youtube.com/shorts/OV6MrOlGhIk"
       },
       {
         "ep": "EP.22",
         "title": "차이나 룰",
-        "views": 384,
+        "views": 401,
         "likes": 2,
         "comments": 1,
-        "url": "https://youtube.com/shorts/G5RmplPwdl0",
-        "note": "12-27 07:30 공개 · 계속 시청함 39.7% / 이탈 60.3% (역대 최고) · 순 시청자 106 · 시청 시간 2.0h · ♥2"
+        "url": "https://youtube.com/shorts/G5RmplPwdl0"
       },
       {
         "ep": "EP.07",
@@ -1614,8 +1618,7 @@
         "views": 149,
         "likes": 1,
         "comments": 2,
-        "url": "https://youtube.com/shorts/j04xFazVdpY",
-        "note": "설명란 '이어서 보기' 12-28 정비(EP.22·EP.21·EP.16)"
+        "url": "https://youtube.com/shorts/j04xFazVdpY"
       },
       {
         "ep": "EP.10",
@@ -1623,17 +1626,25 @@
         "views": 120,
         "likes": 0,
         "comments": 2,
-        "url": "https://youtube.com/shorts/t2fQ3Pdr4YA",
-        "note": "설명란 '이어서 보기' 12-28 정비(EP.22·EP.21·EP.19)"
+        "url": "https://youtube.com/shorts/t2fQ3Pdr4YA"
+      },
+      {
+        "ep": "EP.25",
+        "title": "다카이치 총리 돌풍의 비밀",
+        "views": 96,
+        "likes": 1,
+        "comments": 1,
+        "url": "https://youtube.com/shorts/oB06GwQJfAk",
+        "note": "12-28 20:30 공개 · 05:55 대시보드 113회 · 첫 9시간 21분 · 평균 조회율 59.8% · 질문 댓글 게시(12-29)"
       },
       {
         "ep": "EP.16",
         "title": "도시의 승리",
-        "views": 92,
+        "views": 93,
         "likes": 0,
         "comments": 1,
         "url": "https://youtube.com/shorts/cadX4TXsdoY",
-        "note": "12-24 07:30 공개 · 설명란 비공개 링크 정비 미완(다음 점검)"
+        "note": "설명란 비공개 링크 정비 미완"
       },
       {
         "ep": "EP.19",
@@ -1641,13 +1652,12 @@
         "views": 77,
         "likes": 1,
         "comments": 1,
-        "url": "https://youtube.com/shorts/yeOCrL6Zopw",
-        "note": "12-25 20:30 공개"
+        "url": "https://youtube.com/shorts/yeOCrL6Zopw"
       },
       {
         "ep": "EP.01",
         "title": "제로 투 원",
-        "views": 57,
+        "views": 61,
         "likes": 1,
         "comments": 1,
         "url": "https://youtube.com/shorts/H5el_UXXVVc"
@@ -1661,6 +1671,15 @@
         "url": "https://youtube.com/shorts/6aJTcRa5xpQ"
       },
       {
+        "ep": "기타",
+        "title": "모든 것은 흩어진다 | 엔트로피 | 김독서",
+        "views": 37,
+        "likes": 1,
+        "comments": 1,
+        "url": null,
+        "note": "12-27 공개(출처 미상) · 다음 점검 때 확인"
+      },
+      {
         "ep": "EP.18",
         "title": "슈독",
         "views": 30,
@@ -1671,19 +1690,27 @@
       {
         "ep": "외부",
         "title": "앵무새 죽이기",
-        "views": 18,
+        "views": 21,
         "likes": 0,
         "comments": 1,
         "url": "https://youtube.com/shorts/qPSmH9wRcKw"
       },
       {
-        "ep": "EP.23",
-        "title": "AI 네이티브",
-        "views": 11,
+        "ep": "EP.24",
+        "title": "광물은 어떻게 무기가 되는가",
+        "views": 20,
         "likes": 0,
         "comments": 1,
-        "url": "https://youtube.com/shorts/I7YtPP43xwg",
-        "note": "12-27 20:30 공개 · 계속 시청함 9.1% / 이탈 90.9% · 60분 조회수 0 · 질문 댓글 게시(12-28)"
+        "url": "https://youtube.com/shorts/weLnfHVDJso",
+        "note": "12-28 07:30 공개 · 질문 댓글 게시(12-29)"
+      },
+      {
+        "ep": "EP.23",
+        "title": "AI 네이티브",
+        "views": 14,
+        "likes": 0,
+        "comments": 1,
+        "url": "https://youtube.com/shorts/I7YtPP43xwg"
       },
       {
         "ep": "EP.20",
@@ -1691,138 +1718,70 @@
         "views": 9,
         "likes": 0,
         "comments": 1,
-        "url": "https://youtube.com/shorts/q5c-VC7LhZs",
-        "note": "12-26 07:30 공개 · 질문 댓글 게시(12-28)"
-      },
-      {
-        "ep": "기타",
-        "title": "모든 것은 흩어진다 | 엔트로피 | 김독서",
-        "views": 11,
-        "likes": 0,
-        "comments": 1,
-        "url": null,
-        "note": "12-27 공개로 새로 확인(11회·댓글 1) — 출처 미상, 다음 점검 때 확인"
+        "url": "https://youtube.com/shorts/q5c-VC7LhZs"
       }
     ],
     "scheduled": [
       {
-        "ep": "EP.24",
-        "title": "광물은 어떻게 무기가 되는가",
-        "publishAt": "2026-12-28 07:30 KST",
-        "url": "https://youtube.com/shorts/weLnfHVDJso"
-      },
-      {
-        "ep": "EP.25",
-        "title": "다카이치 총리 돌풍의 비밀",
-        "publishAt": "2026-12-28 20:30 KST",
-        "url": "https://youtube.com/shorts/oB06GwQJfAk"
-      },
-      {
         "ep": "EP.28",
         "title": "어른의 고독은 외롭지 않다",
         "publishAt": "2026-12-29 07:30 KST",
-        "url": "https://youtube.com/shorts/S-4dIb8JXOM",
-        "bookId": "rec-20261228-01",
-        "note": "12-28 06:08 KST 예약 · en.srt 게시됨"
+        "url": "https://youtube.com/shorts/S-4dIb8JXOM"
       },
       {
         "ep": "EP.29",
         "title": "손절사회",
         "publishAt": "2026-12-29 20:30 KST",
-        "url": "https://youtube.com/shorts/biJCYtqodS0",
-        "bookId": "rec-20261228-02",
-        "note": "12-28 06:12 KST 예약 · en.srt 게시됨"
+        "url": "https://youtube.com/shorts/biJCYtqodS0"
+      },
+      {
+        "ep": "EP.30",
+        "title": "나는 당신이 빈틈없이 행복했으면 좋겠습니다",
+        "publishAt": "2026-12-30 07:30 KST",
+        "url": "https://youtube.com/shorts/IZ9YoFbdeX0"
+      },
+      {
+        "ep": "EP.31",
+        "title": "늦은 것이 아니라 피어나는 중입니다",
+        "publishAt": "2026-12-30 20:30 KST",
+        "url": "https://youtube.com/shorts/B6B2yD3937s"
       }
     ],
-    "readyToUpload": [],
-    "private": [
+    "shorts48h": [
       {
-        "ep": "외부",
-        "title": "노화의 종말",
-        "views": 0
+        "ep": "EP.22",
+        "views": 407
       },
       {
-        "ep": "EP.15",
-        "title": "자본 없는 자본주의",
-        "views": 24
+        "ep": "EP.25",
+        "views": 110
       },
       {
-        "ep": "EP.14",
-        "title": "스틱!",
-        "views": 1
-      },
-      {
-        "ep": "EP.13",
-        "title": "에센셜리즘",
-        "views": 1
-      },
-      {
-        "ep": "EP.12",
-        "title": "타이탄의 도구들",
-        "views": 0
-      },
-      {
-        "ep": "EP.11",
-        "title": "돈의 역사",
-        "views": 1
-      },
-      {
-        "ep": "EP.08",
-        "title": "변화하는 세계 질서",
-        "views": 4
-      },
-      {
-        "ep": "EP.04",
-        "title": "엔트로피",
-        "views": 31
-      },
-      {
-        "ep": "EP.03",
-        "title": "기술공화국 선언",
-        "views": 11
-      },
-      {
-        "ep": "EP.06",
-        "title": "내면 근력 · 인간력",
-        "views": 50
+        "ep": "EP.21",
+        "views": 104
       }
     ],
-    "engagement": {
-      "retainedPct": 30.3,
-      "swipedPct": 69.7
-    },
-    "traffic": {
-      "shortsFeedPct": 89.3,
-      "youtubeSearchPct": 6.9,
-      "otherFeaturesPct": 1.9,
-      "directPct": 0.8,
-      "channelPagePct": 0.6
-    },
-    "stats28d": {
-      "views": 1400,
-      "engagedViews": 440,
-      "likes": 8,
-      "subscribersGained": 3,
-      "watchHours": 4.3,
-      "monthlyViewers": 374,
-      "views48h": 908
-    },
-    "note": "2026-12-28 05:38~06:20 KST Studio 실측. EP.28 《어른의 고독은 외롭지 않다》 → 12-29 07:30 예약(S-4dIb8JXOM), EP.29 《손절사회》 → 12-29 20:30 예약(biJCYtqodS0), 둘 다 en.srt 게시. 04:21 한도 배너와 달리 05:50 업로드는 정상 진행. 공개 전환 EP.20~23 질문 댓글 게시, EP.07·EP.10 설명란 비공개 링크 → 공개작(EP.22·21·16 / EP.22·21·19)으로 정비, EP.16은 미완. EP.26·EP.27(옛 기준)은 폐기 — readyToUpload 비움. 12-27 공개 '모든 것은 흩어진다 | 엔트로피 | 김독서' 11회·댓글1 새로 확인(출처 미상)."
+    "commentsAddedToday": [
+      "EP.24 weLnfHVDJso",
+      "EP.25 oB06GwQJfAk"
+    ],
+    "notes": "12-29 05:45~06:14 KST Studio 실측(Shorts 목록·대시보드). 예약 4편은 모두 「예약됨」 확인. EP.30·31 질문 댓글은 공개(12-30) 후 등록 필요. EP.16 설명란 정비 미완.",
+    "readyToUpload": []
   },
   "rnd": {
-    "date": "2026-12-28",
-    "summary": "EP.28 《어른의 고독은 외롭지 않다》·EP.29 《손절사회》 — 「책의 메시지가 메인」 첫 자동 제작. 12-28 05:45~06:20 KST Studio 실측으로 점검하고, 원문의 강한 문장을 첫 화면·첫 문장으로 앞세운 4막(책 메시지 12.8초/12.2초)으로 제작(27.867초·27.300초). 05:50·06:05 KST 업로드 → 12-29 07:30(S-4dIb8JXOM)·20:30(biJCYtqodS0) 예약 성공, en.srt 게시. EP.20~23 질문 댓글 게시, EP.07·EP.10 설명란 비공개 링크 정비.",
+    "date": "2026-12-29",
+    "summary": "EP.30 《나는 당신이 빈틈없이 행복했으면 좋겠습니다》·EP.31 《늦은 것이 아니라 피어나는 중입니다》 — 책의 선언 문장을 첫 화면·첫 문장에 그대로. 12-29 05:45~06:14 KST Studio 실측으로 점검(공개 15편 합산 약 1,611회). 4막(책 부분 58%·56%), 현상은 피앰아이 조사 한 줄. 05:52·06:08 KST 업로드 → 12-30 07:30(IZ9YoFbdeX0)·20:30(B6B2yD3937s) 예약 성공, en.srt 게시. EP.24·EP.25 질문 댓글 게시. EP.31 1차 업로드(_RF7VbkqBlA)는 처리 중단으로 삭제 후 재업로드.",
     "highlights": [
-      "공개 13편(12-28 05:38~05:58 KST Studio 실측): EP.21 전기 전쟁 446·♥3 · EP.22 차이나 룰 384·♥2 · EP.07 칩 워 149·♥1 · EP.10 총, 균, 쇠 120 · EP.16 도시의 승리 92 · EP.19 더 커밍 웨이브 77·♥1 · EP.01 제로 투 원 57 · EP.17 블랙 스완 37 · EP.18 슈독 30 · 앵무새 죽이기 18 · EP.23 AI 네이티브 11 · EP.20 컨테이저스 9 · 엔트로피(12-27) 11 — 합산 1,441회",
-      "28일: 구독자 2명(28일 +3) · 조회수 1.4천 · 유효 조회수 440 · 좋아요 8 · 시청 시간 4.3h · 48시간 조회수 908 · 월간 시청자 374(신규 99%) · 계속 시청함 30.3% / 이탈 69.7%(+2.9%p) · 유입 Shorts 피드 89.3% · 검색 6.9%(11.9%→6.9%)",
-      "EP.22 《차이나 룰》 계속 시청함 39.7% / 이탈 60.3% — 채널 역대 최고. EP.21 30.3% / 69.7%. 반대로 EP.23 《AI 네이티브》는 9시간 11회 · 계속 시청함 9.1% · 60분 조회수 0 — 피드 노출 자체가 없었다",
-      "오늘 실험: ① 원문의 강한 문장을 첫 화면·첫 문장으로 앞세우기(《월든》 v2 방식) — 첫 화면 《책 제목》+책의 메시지 한 줄, 현상은 3막에만 5.3초/4.4초 짧게 ② 책 메시지 4막(②가 12.8초/12.2초로 최장) + 밝은 미장센 4컷 ③ 제목은 책 메시지 문장형('혼자 있어도 외롭지 않은 이유 | 어른의 고독은 외롭지 않다' 33자 / '관계를 끊어도 외로움은 사라지지 않는다 | 손절사회' 28자) · atempo 1.20 · BGM -19.6/-20.4dB 덕킹"
+      "공개 15편(12-29 06:14 KST Shorts 목록): EP.21 전기 전쟁 446·♥3·댓글 1 · EP.22 차이나 룰 401·♥2 · EP.07 칩 워 149·♥1 · EP.10 총, 균, 쇠 120 · EP.25 다카이치 96(05:55 대시보드 113, 첫 9h21m, 평균 조회율 59.8%) · EP.16 도시의 승리 93 · EP.19 더 커밍 웨이브 77 · EP.01 제로 투 원 61 · EP.17 블랙 스완 37 · 엔트로피(12-27) 37 · EP.18 슈독 30 · 앵무새 죽이기 21 · EP.24 광물 20 · EP.23 AI 네이티브 14 · EP.20 컨테이저스 9 — 합산 약 1,611회",
+      "구독자 2명 · 최근 28일 조회수 1.6천 · 시청 시간 4.7h · 48시간 인기 EP.22 407 · EP.25 110 · EP.21 104",
+      "EP.25 〈다카이치〉 12-28 20:30 공개 후 9시간 21분 113회(대시보드)·평균 조회율 59.8% — 전날 같은 시간 EP.23(11회)보다 열 배 빠름. EP.24 〈광물〉은 22시간 넘어 20회로 부진",
+      "오늘 실험: ① 책 선언 문장을 첫 화면·첫 문장에 그대로 — EP.30 '행복은 모든 일이 / 풀린 뒤에 오지 않는다'(출판사 소개 압축), EP.31 1부 첫 장 '일찍 핀 꽃도 봄이고 늦게 핀 꽃도 봄이다' ② 3막 현상은 피앰아이 12.24 조사 한 가지만(미래 걱정 41.3% / 남과의 비교 27.4%) ③ 하단 스크림 y=960으로 올려 밝은 배경 대비 강화",
+      "교훈: 소형 사본 업로드 후 100%만 보고 예약·이동하면 서버 처리 미완으로 「처리 중단됨」이 될 수 있다 — 처리 완료 확인 뒤 예약하고 목록에서 「예약됨」까지 확인"
     ],
     "experiments": [
-      "원문의 강한 문장을 첫 화면·첫 문장으로 앞세우기(《월든》 v2 방식): 첫 화면 = 《책 제목》 배지 + 책의 메시지 한 줄, 0~3초 첫 내레이션도 일상 장면+책 제목. 첫 화면·제목·첫 내레이션에 지표 숫자 금지, 현상은 3막(15~21초)에만 짧게",
-      "책 메시지 중심 4막 비중: ② 책의 메시지·원문 문장·이야기가 가장 긴 블록(EP.28 12.8초 = 46%, EP.29 12.2초 = 45%; ①+② = 59%) · 밝은 미장센 4컷(겨울 아침 창가·산길·베란다 / 카페 창가·도서관·서점)",
-      "제목은 책의 메시지가 앞에 오는 문장형(숫자·자극 금지) + `| 책 제목`, 원형 루프, atempo 1.20, BGM -18~-22dB 덕킹, `한 가지` 표기, en.srt·검색어 타임스탬프·교차 링크(EP.21·EP.22·EP.07·EP.10)",
-      "미완(다음 실행): EP.16 설명란 비공개 링크 정비(편집창이 뷰포트를 넘어 browser_type 거부), EP.24·EP.25 공개(12-28 07:30·20:30) 후 질문 댓글, EP.28·EP.29 공개(12-29) 후 질문 댓글, 엔트로피 공개 영상 출처 확인"
+      "EP.30: 제목 `행복은 곁에 있다 | 나는 당신이 빈틈없이 행복했으면 좋겠습니다`(35자) · 26.533초 · 책 부분 15.47초(58%) · p.15 원문 인용 · 4막 실천 '고마웠던 순간 한 가지를 한 사람에게 문자로 보내기'",
+      "EP.31: 제목 `늦게 핀 꽃도 봄이다 | 늦은 것이 아니라 피어나는 중입니다`(33자) · 27.867초 · 책 부분 15.50초(56%) · 출판사 서평·프롤로그 인용 · 4막 실천 '내년에 내 속도로 해볼 일 한 가지 적기'",
+      "미완(다음 실행): EP.16 설명란 비공개 링크 정비, EP.28·29 공개(12-29) 후 질문 댓글, EP.30·31 공개(12-30) 후 질문 댓글, 엔트로피 공개 영상 출처 확인"
     ]
   }
 }
